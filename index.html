@@ -1,0 +1,4813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Breathe — Premium mindful breathing meditation app" />
+  <title>Breathe — Premium Meditation</title>
+
+  <style>
+    /* ============================================================
+       CSS DESIGN SYSTEM — CUSTOM PROPERTIES
+    ============================================================ */
+    :root {
+      /* --- Core Colors --- */
+      --color-bg-primary:    #080810;
+      --color-bg-secondary:  #0e0e1c;
+      --color-bg-tertiary:   #131328;
+
+      --color-accent-blue:   #6c8ef7;
+      --color-accent-violet: #a78bfa;
+      --color-accent-teal:   #38d9c0;
+      --color-accent-rose:   #f472b6;
+      --color-accent-amber:  #fbbf24;
+
+      --color-text-primary:   #eeeeff;
+      --color-text-secondary: #9898b8;
+      --color-text-muted:     #52527a;
+      --color-text-accent:    #8b9cf4;
+
+      /* --- Gradients --- */
+      --gradient-brand:   linear-gradient(135deg, #6c8ef7 0%, #a78bfa 100%);
+      --gradient-teal:    linear-gradient(135deg, #38d9c0 0%, #6c8ef7 100%);
+      --gradient-orb:     radial-gradient(circle at 40% 35%, #4c6ef5 0%, #7c3aed 55%, #1e1b4b 100%);
+      --gradient-bg:      radial-gradient(ellipse at 20% 15%, #16104a 0%, #080810 55%, #081022 100%);
+      --gradient-card:    linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+
+      /* --- Glass --- */
+      --glass-bg:           rgba(255, 255, 255, 0.042);
+      --glass-bg-hover:     rgba(255, 255, 255, 0.072);
+      --glass-border:       rgba(255, 255, 255, 0.075);
+      --glass-border-hover: rgba(255, 255, 255, 0.14);
+      --glass-blur:         blur(24px);
+      --glass-blur-heavy:   blur(48px);
+
+      /* --- Shadows --- */
+      --shadow-sm:          0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md:          0 4px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg:          0 8px 48px rgba(0, 0, 0, 0.55);
+      --shadow-xl:          0 16px 72px rgba(0, 0, 0, 0.65);
+      --shadow-inset:       inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      --shadow-glow-blue:   0 0 48px rgba(108, 142, 247, 0.22);
+      --shadow-glow-teal:   0 0 48px rgba(56, 217, 192, 0.22);
+      --shadow-glow-orb:    0 0 90px rgba(108, 142, 247, 0.32), 0 0 180px rgba(124, 58, 237, 0.18);
+
+      /* --- Border Radius --- */
+      --radius-xs:   6px;
+      --radius-sm:   10px;
+      --radius-md:   16px;
+      --radius-lg:   24px;
+      --radius-xl:   32px;
+      --radius-2xl:  44px;
+      --radius-full: 9999px;
+
+      /* --- Spacing Scale (4-pt base) --- */
+      --space-1:  4px;
+      --space-2:  8px;
+      --space-3:  12px;
+      --space-4:  16px;
+      --space-5:  20px;
+      --space-6:  24px;
+      --space-8:  32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      --space-24: 96px;
+
+      /* --- Typography — Font Families --- */
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "SF Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+
+      /* --- Typography — Sizes --- */
+      --text-xs:   0.75rem;    /* 12 */
+      --text-sm:   0.875rem;   /* 14 */
+      --text-base: 1rem;       /* 16 */
+      --text-md:   1.125rem;   /* 18 */
+      --text-lg:   1.25rem;    /* 20 */
+      --text-xl:   1.5rem;     /* 24 */
+      --text-2xl:  1.875rem;   /* 30 */
+      --text-3xl:  2.25rem;    /* 36 */
+      --text-4xl:  3rem;       /* 48 */
+      --text-5xl:  3.75rem;    /* 60 */
+
+      /* --- Typography — Weights --- */
+      --weight-light:    300;
+      --weight-normal:   400;
+      --weight-medium:   500;
+      --weight-semibold: 600;
+      --weight-bold:     700;
+
+      /* --- Typography — Line Heights --- */
+      --leading-tight:   1.2;
+      --leading-snug:    1.4;
+      --leading-normal:  1.6;
+      --leading-relaxed: 1.8;
+
+      /* --- Typography — Letter Spacing --- */
+      --tracking-tight:   -0.02em;
+      --tracking-normal:   0em;
+      --tracking-wide:     0.05em;
+      --tracking-wider:    0.10em;
+      --tracking-widest:   0.20em;
+
+      /* --- Animation Durations --- */
+      --dur-fast:    150ms;
+      --dur-normal:  250ms;
+      --dur-slow:    400ms;
+      --dur-slower:  600ms;
+      --dur-slowest: 1000ms;
+
+      /* --- Animation Easings --- */
+      --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out:    cubic-bezier(0.0, 0, 0.2, 1);
+      --ease-in:     cubic-bezier(0.4, 0, 1.0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      /* --- Component Sizes --- */
+      --orb-size-mobile:  200px;
+      --orb-size-tablet:  260px;
+      --orb-size-desktop: 310px;
+
+      /* --- Layout --- */
+      --container-sm:  480px;
+      --container-md:  640px;
+      --container-lg: 1100px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      font-weight: var(--weight-normal);
+      line-height: var(--leading-normal);
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-primary);
+      background-image: var(--gradient-bg);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img, svg   { display: block; }
+    button     { cursor: pointer; font-family: inherit; border: none; background: none; }
+    a          { text-decoration: none; color: inherit; }
+    ul, ol     { list-style: none; }
+    fieldset   { border: none; }
+
+    /* ============================================================
+       UTILITY CLASSES — LAYOUT
+    ============================================================ */
+    .flex            { display: flex; }
+    .flex-col        { flex-direction: column; }
+    .items-center    { align-items: center; }
+    .items-start     { align-items: flex-start; }
+    .justify-center  { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end     { justify-content: flex-end; }
+    .flex-wrap       { flex-wrap: wrap; }
+    .gap-1  { gap: var(--space-1); }
+    .gap-2  { gap: var(--space-2); }
+    .gap-3  { gap: var(--space-3); }
+    .gap-4  { gap: var(--space-4); }
+    .gap-6  { gap: var(--space-6); }
+    .gap-8  { gap: var(--space-8); }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .relative { position: relative; }
+    .overflow-hidden { overflow: hidden; }
+
+    /* ============================================================
+       UTILITY CLASSES — TYPOGRAPHY
+    ============================================================ */
+    .text-xs     { font-size: var(--text-xs); }
+    .text-sm     { font-size: var(--text-sm); }
+    .text-base   { font-size: var(--text-base); }
+    .text-lg     { font-size: var(--text-lg); }
+    .text-xl     { font-size: var(--text-xl); }
+    .text-2xl    { font-size: var(--text-2xl); }
+    .text-3xl    { font-size: var(--text-3xl); }
+    .text-center { text-align: center; }
+    .text-right  { text-align: right; }
+
+    .text-primary   { color: var(--color-text-primary); }
+    .text-secondary { color: var(--color-text-secondary); }
+    .text-muted     { color: var(--color-text-muted); }
+    .text-accent    { color: var(--color-text-accent); }
+    .text-blue      { color: var(--color-accent-blue); }
+    .text-teal      { color: var(--color-accent-teal); }
+
+    .weight-light    { font-weight: var(--weight-light); }
+    .weight-medium   { font-weight: var(--weight-medium); }
+    .weight-semibold { font-weight: var(--weight-semibold); }
+    .weight-bold     { font-weight: var(--weight-bold); }
+
+    .tracking-wide    { letter-spacing: var(--tracking-wide); }
+    .tracking-wider   { letter-spacing: var(--tracking-wider); }
+    .tracking-widest  { letter-spacing: var(--tracking-widest); }
+    .tracking-tight   { letter-spacing: var(--tracking-tight); }
+    .uppercase        { text-transform: uppercase; }
+    .tabular-nums     { font-variant-numeric: tabular-nums; }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ============================================================
+       UTILITY CLASSES — COMPONENTS
+    ============================================================ */
+
+    /* Glass Card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md), var(--shadow-inset);
+      transition:
+        background var(--dur-normal) var(--ease-in-out),
+        border-color var(--dur-normal) var(--ease-in-out);
+    }
+
+    .glass-card:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .glass-card--sm  { border-radius: var(--radius-lg); }
+    .glass-card--lg  { border-radius: var(--radius-2xl); }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      background: rgba(108, 142, 247, 0.12);
+      border: 1px solid rgba(108, 142, 247, 0.22);
+      color: var(--color-accent-blue);
+    }
+
+    .badge--teal {
+      background: rgba(56, 217, 192, 0.12);
+      border-color: rgba(56, 217, 192, 0.22);
+      color: var(--color-accent-teal);
+    }
+
+    .badge--rose {
+      background: rgba(244, 114, 182, 0.12);
+      border-color: rgba(244, 114, 182, 0.22);
+      color: var(--color-accent-rose);
+    }
+
+    .badge--amber {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.22);
+      color: var(--color-accent-amber);
+    }
+
+    /* Icon Button */
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--color-text-secondary);
+      transition:
+        background var(--dur-fast) var(--ease-in-out),
+        border-color var(--dur-fast) var(--ease-in-out),
+        color var(--dur-fast) var(--ease-in-out);
+    }
+
+    .icon-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+      color: var(--color-text-primary);
+    }
+
+    /* Section Label */
+    .section-label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: var(--glass-border);
+    }
+
+    /* ============================================================
+       APP SHELL
+    ============================================================ */
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Ambient background orbs */
+    .app-shell::before,
+    .app-shell::after {
+      content: '';
+      position: fixed;
+      border-radius: var(--radius-full);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-shell::before {
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(108, 142, 247, 0.07) 0%, transparent 65%);
+    }
+
+    .app-shell::after {
+      bottom: -5%;
+      right: -8%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.055) 0%, transparent 65%);
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: var(--container-sm);
+      margin: 0 auto;
+      padding: 0 var(--space-5);
+    }
+
+    /* ============================================================
+       APP HEADER
+    ============================================================ */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-5) 0 var(--space-4);
+    }
+
+    .app-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 8, 16, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: -1;
+      /* Bleed past container padding */
+      margin-left: calc(-1 * var(--space-5));
+      margin-right: calc(-1 * var(--space-5));
+    }
+
+    .app-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .app-logo__icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-glow-blue);
+      flex-shrink: 0;
+    }
+
+    .app-logo__text {}
+    .app-logo__name {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .app-logo__sub {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* ============================================================
+       MAIN BREATHING AREA
+    ============================================================ */
+    .main-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-8) 0 var(--space-6);
+      gap: var(--space-5);
+    }
+
+    .phase-indicator {
+      text-align: center;
+    }
+
+    .phase-eyebrow {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .phase-heading {
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-text-primary);
+    }
+
+    /* ============================================================
+       BREATHING ORB PLACEHOLDER
+    ============================================================ */
+    .orb-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--orb-size-mobile);
+      height: var(--orb-size-mobile);
+      flex-shrink: 0;
+    }
+
+    /* Ambient radial glow behind the orb */
+    .orb-ambient {
+      position: absolute;
+      inset: -40px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle, rgba(108, 142, 247, 0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       CIRCULAR RING PLACEHOLDER
+    ============================================================ */
+    .ring-outer,
+    .ring-inner {
+      position: absolute;
+      border-radius: var(--radius-full);
+      border: 1.5px solid rgba(108, 142, 247, 0.10);
+    }
+
+    .ring-outer { inset: -42px; }
+    .ring-inner { inset: -22px; }
+
+    /* SVG progress ring */
+    .ring-svg-wrapper {
+      position: absolute;
+      inset: -14px;
+      border-radius: var(--radius-full);
+    }
+
+    .ring-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(108, 142, 247, 0.07);
+      stroke-width: 3;
+    }
+
+    .ring-arc {
+      fill: none;
+      stroke: url(#arcGradient);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    /* The Orb */
+    .breathing-orb {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: var(--gradient-orb);
+      box-shadow: var(--shadow-glow-orb);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+    }
+
+    .orb-eyebrow {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .orb-count {
+      font-size: var(--text-4xl);
+      font-weight: var(--weight-light);
+      color: rgba(255, 255, 255, 0.92);
+      letter-spacing: var(--tracking-tight);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============================================================
+       TECHNIQUE SELECTOR PLACEHOLDER
+    ============================================================ */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+
+    .technique-scroll {
+      display: flex;
+      gap: var(--space-3);
+      overflow-x: auto;
+      padding: var(--space-1) var(--space-1) var(--space-3);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x mandatory;
+    }
+
+    .technique-scroll::-webkit-scrollbar { display: none; }
+
+    .technique-card {
+      flex: 0 0 136px;
+      scroll-snap-align: start;
+      padding: var(--space-4) var(--space-4) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      cursor: pointer;
+      transition: transform var(--dur-fast) var(--ease-spring);
+      position: relative;
+    }
+
+    .technique-card:active { transform: scale(0.97); }
+
+    .technique-card--active {
+      border-color: rgba(108, 142, 247, 0.35);
+      background: rgba(108, 142, 247, 0.07);
+    }
+
+    .technique-card--active::after {
+      content: '';
+      position: absolute;
+      top: 0; left: var(--space-4); right: var(--space-4);
+      height: 2px;
+      background: var(--gradient-brand);
+      border-radius: 0 0 var(--radius-full) var(--radius-full);
+    }
+
+    .technique-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .technique-name {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+    }
+
+    .technique-ratio {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    .technique-dots {
+      display: flex;
+      gap: 3px;
+      margin-top: var(--space-1);
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--glass-border);
+    }
+
+    .dot--on { background: var(--color-accent-blue); }
+
+    /* ============================================================
+       SESSION CONTROLS PLACEHOLDER
+    ============================================================ */
+    .controls-card {
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-6);
+      margin-bottom: var(--space-5);
+    }
+
+    .ctrl-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-secondary);
+      padding: var(--space-2);
+      border-radius: var(--radius-md);
+      transition: color var(--dur-fast) var(--ease-in-out);
+    }
+
+    .ctrl-btn:hover { color: var(--color-text-primary); }
+
+    .ctrl-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-full);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        background var(--dur-fast) var(--ease-in-out),
+        border-color var(--dur-fast) var(--ease-in-out);
+    }
+
+    .ctrl-btn:hover .ctrl-icon {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-hover);
+    }
+
+    .ctrl-label {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+    }
+
+    /* Primary play button */
+    .ctrl-btn--play { color: var(--color-text-primary); }
+    .ctrl-btn--play .ctrl-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--gradient-brand);
+      border: none;
+      box-shadow: var(--shadow-glow-blue), var(--shadow-lg);
+    }
+
+    .ctrl-btn--play:hover .ctrl-icon {
+      filter: brightness(1.08);
+    }
+
+    /* Duration & cycle progress */
+    .session-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .session-meta__info {}
+    .session-meta__title { /* section-label applied */ }
+    .session-meta__value {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+      margin-top: 4px;
+    }
+
+    .cycle-track {
+      display: flex;
+      gap: var(--space-1);
+    }
+
+    .cycle-pip {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--glass-border);
+    }
+
+    .cycle-pip--done { background: var(--color-accent-teal); }
+
+    /* ============================================================
+       STATISTICS PLACEHOLDER
+    ============================================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .stat-card {
+      padding: var(--space-4) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      text-align: center;
+    }
+
+    .stat-emoji { font-size: 20px; line-height: 1; }
+
+    .stat-value {
+      font-size: var(--text-xl);
+      font-weight: var(--weight-semibold);
+      color: var(--color-text-primary);
+      letter-spacing: var(--tracking-tight);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+    }
+
+    /* Weekly bar chart */
+    .chart-card {
+      padding: var(--space-5) var(--space-5);
+      margin-top: var(--space-3);
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-2);
+      height: 64px;
+      margin-top: var(--space-4);
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      min-height: 8px;
+    }
+
+    .bar--fill {
+      background: linear-gradient(to top, rgba(108,142,247,0.55), rgba(167,139,250,0.38));
+      border-color: rgba(108,142,247,0.28);
+    }
+
+    .bar--today {
+      background: var(--gradient-brand);
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(108, 142, 247, 0.38);
+    }
+
+    .chart-days {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--space-2);
+    }
+
+    .chart-day-label {
+      flex: 1;
+      text-align: center;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .chart-day-label--today {
+      color: var(--color-accent-blue);
+      font-weight: var(--weight-semibold);
+    }
+
+    /* ============================================================
+       SETTINGS PLACEHOLDER
+    ============================================================ */
+    .settings-card {
+      border-radius: var(--radius-xl);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .settings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-in-out);
+    }
+
+    .settings-row + .settings-row {
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .settings-row:hover { background: var(--glass-bg-hover); }
+
+    .settings-row__left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .settings-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .settings-icon--blue   { background: rgba(108,142,247,0.14); }
+    .settings-icon--teal   { background: rgba(56,217,192,0.14); }
+    .settings-icon--rose   { background: rgba(244,114,182,0.14); }
+    .settings-icon--amber  { background: rgba(251,191,36,0.14); }
+    .settings-icon--violet { background: rgba(167,139,250,0.14); }
+
+    .settings-row__title {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    .settings-row__sub {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    .settings-row__right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      flex-shrink: 0;
+    }
+
+    /* Toggle switch */
+    .toggle {
+      width: 44px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition:
+        background var(--dur-normal) var(--ease-in-out),
+        border-color var(--dur-normal) var(--ease-in-out);
+    }
+
+    .toggle--on {
+      background: rgba(56, 217, 192, 0.25);
+      border-color: var(--color-accent-teal);
+    }
+
+    .toggle__knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: var(--radius-full);
+      background: var(--color-text-muted);
+      transition: left var(--dur-normal) var(--ease-spring), background var(--dur-normal) var(--ease-in-out);
+    }
+
+    .toggle--on .toggle__knob {
+      left: calc(100% - 21px);
+      background: var(--color-accent-teal);
+    }
+
+    /* ============================================================
+       ZEN MODE PLACEHOLDER
+    ============================================================ */
+    .zen-card {
+      padding: var(--space-6);
+      background: linear-gradient(135deg,
+        rgba(108,142,247,0.055) 0%,
+        rgba(124,58,237,0.055) 100%
+      );
+      border-color: rgba(108, 142, 247, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .zen-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .zen-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background: rgba(108,142,247,0.10);
+      border: 1px solid rgba(108,142,247,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .zen-name {
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+
+    .zen-desc {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      margin-top: 3px;
+    }
+
+    .zen-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .zen-chip {
+      padding: var(--space-1) var(--space-3);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      color: var(--color-text-secondary);
+    }
+
+    .zen-enter-btn {
+      display: block;
+      width: 100%;
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg,
+        rgba(108,142,247,0.14),
+        rgba(124,58,237,0.14)
+      );
+      border: 1px solid rgba(108,142,247,0.24);
+      color: var(--color-text-primary);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      text-align: center;
+      cursor: pointer;
+      transition:
+        background var(--dur-fast) var(--ease-in-out),
+        border-color var(--dur-fast) var(--ease-in-out);
+    }
+
+    .zen-enter-btn:hover {
+      background: linear-gradient(135deg,
+        rgba(108,142,247,0.22),
+        rgba(124,58,237,0.22)
+      );
+      border-color: rgba(108,142,247,0.38);
+    }
+
+    /* ============================================================
+       APP FOOTER
+    ============================================================ */
+    .app-footer {
+      padding: var(--space-6) 0 var(--space-8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .bottom-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-2);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-xl);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      letter-spacing: var(--tracking-wide);
+      cursor: pointer;
+      min-width: 62px;
+      transition:
+        background var(--dur-fast) var(--ease-in-out),
+        color var(--dur-fast) var(--ease-in-out);
+    }
+
+    .nav-item:hover {
+      background: var(--glass-bg-hover);
+      color: var(--color-text-secondary);
+    }
+
+    .nav-item--active {
+      background: rgba(108, 142, 247, 0.12);
+      color: var(--color-accent-blue);
+    }
+
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .footer-byline {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    /* ============================================================
+       TECHNIQUE DETAIL CARD
+    ============================================================ */
+    .technique-detail-card {
+      padding: var(--space-5) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .detail-name {
+      font-size: var(--text-xl);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-tight);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-2);
+    }
+
+    .detail-description {
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+      line-height: var(--leading-relaxed);
+    }
+
+    .detail-sub-title {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    /* Benefits */
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .benefit-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--color-accent-teal);
+      flex-shrink: 0;
+    }
+
+    /* Phase pills */
+    .phase-pattern {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .phase-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      gap: 2px;
+      min-width: 64px;
+    }
+
+    .phase-pill__type {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      white-space: nowrap;
+    }
+
+    .phase-pill__duration {
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      color: var(--color-text-primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .phase-pill__unit {
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    /* Recommended-for text */
+    .detail-recommended {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* ============================================================
+       DESKTOP LAYOUT
+    ============================================================ */
+    .page-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Mobile: sections stacked below the breathing area */
+    .sections-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      padding-bottom: var(--space-6);
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET  (≥ 640 px)
+    ============================================================ */
+    @media (min-width: 640px) {
+      .app-container {
+        max-width: var(--container-md);
+        padding: 0 var(--space-8);
+      }
+
+      .orb-stage {
+        width: var(--orb-size-tablet);
+        height: var(--orb-size-tablet);
+      }
+
+      .phase-heading {
+        font-size: var(--text-3xl);
+      }
+
+      .stat-value {
+        font-size: var(--text-2xl);
+      }
+
+      .chart-bars { height: 80px; }
+
+      .technique-card { flex: 0 0 152px; }
+
+      .controls-card {
+        padding: var(--space-6) var(--space-8);
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE — DESKTOP  (≥ 1024 px)
+    ============================================================ */
+    @media (min-width: 1024px) {
+      .app-container {
+        max-width: var(--container-lg);
+        padding: 0 var(--space-10);
+      }
+
+      .app-header { padding: var(--space-6) 0 var(--space-5); }
+
+      /* Two-column grid */
+      .page-body {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        gap: var(--space-12);
+        align-items: start;
+        flex: 1;
+      }
+
+      /* Center column: breathing area + technique + controls */
+      .center-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-6);
+      }
+
+      /* Right column: stats, settings, zen */
+      .sections-stack {
+        position: sticky;
+        top: 88px;
+        gap: var(--space-5);
+        padding-bottom: 0;
+      }
+
+      .orb-stage {
+        width: var(--orb-size-desktop);
+        height: var(--orb-size-desktop);
+      }
+
+      .main-area { padding: var(--space-10) 0 var(--space-8); }
+
+      .phase-heading {
+        font-size: var(--text-4xl);
+        font-weight: var(--weight-light);
+      }
+
+      .nav-item { min-width: 76px; }
+    }
+
+    /* ============================================================
+       SESSION STATE SYSTEM
+    ============================================================ */
+
+    /* ── State indicator bar ─────────────────────────────────── */
+    .state-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding-bottom: var(--space-4);
+    }
+
+    .state-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-full);
+      background: var(--color-text-muted);
+      transition:
+        background     var(--dur-slow)   var(--ease-in-out),
+        box-shadow     var(--dur-slow)   var(--ease-in-out);
+    }
+
+    .state-label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      transition: color var(--dur-slow) var(--ease-in-out);
+    }
+
+    /* ── Running ─────────────────────────────────────────────── */
+    body[data-state="running"] .state-dot {
+      background: var(--color-accent-teal);
+      animation: pulse-state-dot 1.5s ease-in-out infinite;
+    }
+    body[data-state="running"] .state-label { color: var(--color-accent-teal); }
+
+    @keyframes pulse-state-dot {
+      0%   { box-shadow: 0 0 0 0   rgba(56, 217, 192, 0.55); }
+      70%  { box-shadow: 0 0 0 8px rgba(56, 217, 192, 0);    }
+      100% { box-shadow: 0 0 0 0   rgba(56, 217, 192, 0);    }
+    }
+
+    /* ── Paused ──────────────────────────────────────────────── */
+    body[data-state="paused"] .state-dot  { background: var(--color-accent-amber); }
+    body[data-state="paused"] .state-label{ color: var(--color-accent-amber); }
+
+    /* ── Completed ───────────────────────────────────────────── */
+    body[data-state="completed"] .state-dot  { background: var(--color-accent-teal); }
+    body[data-state="completed"] .state-label{ color: var(--color-accent-teal); }
+
+    /* ── Disabled buttons ────────────────────────────────────── */
+    .ctrl-btn:disabled {
+      opacity: 0.28;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ── Primary button color per state ──────────────────────── */
+    body[data-state="running"] .ctrl-btn--play .ctrl-icon {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      box-shadow: 0 0 48px rgba(251, 191, 36, 0.32), var(--shadow-lg);
+    }
+
+    /* ── Phase heading color per state ───────────────────────── */
+    body[data-state="paused"]    .phase-heading { color: var(--color-accent-amber); }
+    body[data-state="completed"] .phase-heading { color: var(--color-accent-teal);  }
+
+    /* ── Orb rings — accent when running ─────────────────────── */
+    body[data-state="running"] .ring-outer { border-color: rgba(56, 217, 192, 0.20); }
+    body[data-state="running"] .ring-inner { border-color: rgba(56, 217, 192, 0.12); }
+
+    /* ── Controls card border tint per state ─────────────────── */
+    body[data-state="paused"]    .controls-card { border-color: rgba(251, 191, 36, 0.22); }
+    body[data-state="completed"] .controls-card { border-color: rgba(56,  217, 192, 0.22); }
+
+    /* ── Technique list — locked during active session ───────── */
+    body[data-state="running"] #technique-list,
+    body[data-state="paused"]  #technique-list {
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ============================================================
+       BREATHING ENGINE — PHASE DISPLAY
+    ============================================================ */
+
+    /* Smooth color transitions on phase change */
+    .phase-heading,
+    .orb-eyebrow,
+    .orb-count {
+      transition: color var(--dur-slow) var(--ease-in-out);
+    }
+
+    /* Orb count: enlarge to full countdown during a session */
+    body[data-state="running"] .orb-count,
+    body[data-state="paused"]  .orb-count {
+      font-size: var(--text-5xl);
+    }
+
+    /* Phase-type color overrides — scoped to running only so
+       paused/completed state colors still win at lower specificity */
+    body[data-state="running"][data-phase="inhale"]     .phase-heading,
+    body[data-state="running"][data-phase="inhale"]     .orb-eyebrow  { color: var(--color-accent-blue);   }
+
+    body[data-state="running"][data-phase="hold"]       .phase-heading,
+    body[data-state="running"][data-phase="hold"]       .orb-eyebrow  { color: var(--color-accent-violet); }
+
+    body[data-state="running"][data-phase="hold-empty"] .phase-heading,
+    body[data-state="running"][data-phase="hold-empty"] .orb-eyebrow  { color: var(--color-accent-rose);   }
+
+    body[data-state="running"][data-phase="exhale"]     .phase-heading,
+    body[data-state="running"][data-phase="exhale"]     .orb-eyebrow  { color: var(--color-accent-teal);   }
+
+    body[data-state="running"][data-phase="hum"]        .phase-heading,
+    body[data-state="running"][data-phase="hum"]        .orb-eyebrow  { color: var(--color-accent-amber);  }
+
+    body[data-state="running"][data-phase="relax"]      .phase-heading,
+    body[data-state="running"][data-phase="relax"]      .orb-eyebrow  { color: #6ee7b7;                    }
+
+    /* ============================================================
+       BREATHING ORB ANIMATION
+    ============================================================ */
+
+    /* ── Scale: CSS custom property drives the transform ─────── */
+    .breathing-orb {
+      --orb-scale: 1;
+      will-change: transform;
+      transform: scale(var(--orb-scale));
+      transition:
+        transform  var(--orb-dur,  0.5s) var(--orb-ease, ease-in-out),
+        box-shadow 0.65s                 ease-in-out;
+    }
+
+    /* ── Inner highlight — fixed radial glow ─────────────────── */
+    .breathing-orb::before {
+      content: '';
+      position: absolute;
+      inset: 17%;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle,
+        rgba(255, 255, 255, 0.30) 0%,
+        rgba(255, 255, 255, 0.07) 52%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /* ── Outer glow — per phase ──────────────────────────────── */
+    body[data-phase="inhale"]     .breathing-orb {
+      box-shadow:
+        0 0  55px rgba(108, 142, 247, 0.55),
+        0 0 120px rgba(124,  58, 237, 0.30),
+        0 0 220px rgba(108, 142, 247, 0.12);
+    }
+    body[data-phase="hold"]       .breathing-orb {
+      box-shadow:
+        0 0  55px rgba(167, 139, 250, 0.52),
+        0 0 120px rgba( 92,  78, 247, 0.28),
+        0 0 220px rgba(167, 139, 250, 0.11);
+    }
+    body[data-phase="exhale"]     .breathing-orb {
+      box-shadow:
+        0 0  55px rgba( 56, 217, 192, 0.48),
+        0 0 120px rgba( 76, 110, 245, 0.24),
+        0 0 220px rgba( 56, 217, 192, 0.10);
+    }
+    body[data-phase="hold-empty"] .breathing-orb {
+      box-shadow:
+        0 0  55px rgba(244, 114, 182, 0.46),
+        0 0 120px rgba(124,  58, 237, 0.22),
+        0 0 220px rgba(244, 114, 182, 0.09);
+    }
+    body[data-phase="hum"]        .breathing-orb {
+      box-shadow:
+        0 0  55px rgba(251, 191,  36, 0.48),
+        0 0 120px rgba(124,  58, 237, 0.22),
+        0 0 220px rgba(251, 191,  36, 0.10);
+    }
+    body[data-phase="relax"]      .breathing-orb {
+      box-shadow:
+        0 0  55px rgba(110, 231, 183, 0.42),
+        0 0 120px rgba( 56, 217, 192, 0.20),
+        0 0 220px rgba(110, 231, 183, 0.08);
+    }
+
+    /* ── Gradient fill — per phase ───────────────────────────── */
+    body[data-phase="inhale"]     .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #5a80f7 0%, #7c3aed 55%, #1a184a 100%);
+    }
+    body[data-phase="hold"]       .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #a78bfa 0%, #5c4ef5 55%, #1a184a 100%);
+    }
+    body[data-phase="exhale"]     .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #38d9c0 0%, #4c6ef5 55%, #141a3e 100%);
+    }
+    body[data-phase="hold-empty"] .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #f472b6 0%, #7c3aed 55%, #1a184a 100%);
+    }
+    body[data-phase="hum"]        .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #fbbf24 0%, #a855f7 55%, #1a184a 100%);
+    }
+    body[data-phase="relax"]      .breathing-orb {
+      background: radial-gradient(circle at 40% 35%,
+        #6ee7b7 0%, #3b82f6 55%, #141a3e 100%);
+    }
+
+    /* ── Soft pulse ring — expands out during hold phases ─────── */
+    .breathing-orb::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border-radius: var(--radius-full);
+      border: 1.5px solid rgba(108, 142, 247, 0.28);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body[data-state="running"][data-phase="hold"]       .breathing-orb::after,
+    body[data-state="paused"] [data-phase="hold"]       .breathing-orb::after {
+      animation: orb-ring-pulse 2.4s ease-out infinite;
+      border-color: rgba(167, 139, 250, 0.52);
+    }
+    body[data-state="running"][data-phase="hold-empty"] .breathing-orb::after,
+    body[data-state="paused"] [data-phase="hold-empty"] .breathing-orb::after {
+      animation: orb-ring-pulse 2.4s ease-out infinite;
+      border-color: rgba(244, 114, 182, 0.46);
+    }
+    body[data-state="running"][data-phase="hum"]        .breathing-orb::after {
+      animation: orb-ring-pulse 3.2s ease-out infinite;
+      border-color: rgba(251, 191,  36, 0.46);
+    }
+
+    @keyframes orb-ring-pulse {
+      0%   { opacity: 0.68; transform: scale(1.00); }
+      100% { opacity: 0;    transform: scale(1.55); }
+    }
+
+    /* ── Smooth return to resting scale on idle / completed ──── */
+    body[data-state="idle"]      .breathing-orb,
+    body[data-state="completed"] .breathing-orb {
+      --orb-scale: 1;
+    }
+
+    /* ============================================================
+       SVG PROGRESS RING ANIMATION
+    ============================================================ */
+
+    /* Smooth glow-color transitions between phases */
+    .ring-svg { transition: filter 0.5s ease-in-out; }
+
+    /* Phase ring glow — double drop-shadow per phase */
+    body[data-state="running"][data-phase="inhale"]     .ring-svg,
+    body[data-state="paused"] [data-phase="inhale"]     .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(108,142,247,0.85))
+              drop-shadow(0 0 14px rgba(108,142,247,0.50));
+    }
+    body[data-state="running"][data-phase="hold"]       .ring-svg,
+    body[data-state="paused"] [data-phase="hold"]       .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(167,139,250,0.85))
+              drop-shadow(0 0 14px rgba(167,139,250,0.50));
+    }
+    body[data-state="running"][data-phase="hold-empty"] .ring-svg,
+    body[data-state="paused"] [data-phase="hold-empty"] .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(244,114,182,0.80))
+              drop-shadow(0 0 14px rgba(244,114,182,0.45));
+    }
+    body[data-state="running"][data-phase="exhale"]     .ring-svg,
+    body[data-state="paused"] [data-phase="exhale"]     .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(56,217,192,0.80))
+              drop-shadow(0 0 14px rgba(56,217,192,0.45));
+    }
+    body[data-state="running"][data-phase="hum"]        .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(251,191,36,0.80))
+              drop-shadow(0 0 14px rgba(251,191,36,0.45));
+    }
+    body[data-state="running"][data-phase="relax"]      .ring-svg {
+      filter: drop-shadow(0 0 5px rgba(52,211,153,0.75))
+              drop-shadow(0 0 14px rgba(52,211,153,0.40));
+    }
+
+    /* Session ring — dim base, color-tinted per phase */
+    #ring-session-arc {
+      transition: stroke-dashoffset 0.6s ease-out, stroke 0.45s ease-in-out;
+    }
+    body[data-state="running"][data-phase="inhale"]     #ring-session-arc,
+    body[data-state="paused"] [data-phase="inhale"]     #ring-session-arc { stroke: rgba(108,142,247,0.40); }
+    body[data-state="running"][data-phase="hold"]       #ring-session-arc,
+    body[data-state="paused"] [data-phase="hold"]       #ring-session-arc { stroke: rgba(167,139,250,0.40); }
+    body[data-state="running"][data-phase="hold-empty"] #ring-session-arc,
+    body[data-state="paused"] [data-phase="hold-empty"] #ring-session-arc { stroke: rgba(244,114,182,0.36); }
+    body[data-state="running"][data-phase="exhale"]     #ring-session-arc,
+    body[data-state="paused"] [data-phase="exhale"]     #ring-session-arc { stroke: rgba(56,217,192,0.40);  }
+    body[data-state="running"][data-phase="hum"]        #ring-session-arc                                   { stroke: rgba(251,191,36,0.40);  }
+    body[data-state="running"][data-phase="relax"]      #ring-session-arc                                   { stroke: rgba(52,211,153,0.36);  }
+
+    /* ============================================================
+       ANIMATED BACKGROUND
+    ============================================================ */
+
+    /* Fixed canvas — sits behind app-container (z-index 1) */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* Blob base — blurred solid circles; background-color transitions per phase */
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      will-change: transform;
+      transition: background-color 3s ease-in-out;
+    }
+
+    /* Blob 1 — large, top-left quadrant */
+    #bg-b1 {
+      width: 700px; height: 700px;
+      top: -18%; left: -14%;
+      background-color: rgba( 76,114,247, 0.28);
+      animation: bg-drift-1 22s ease-in-out infinite;
+    }
+    /* Blob 2 — large, bottom-right */
+    #bg-b2 {
+      width: 560px; height: 560px;
+      bottom: -14%; right: -10%;
+      background-color: rgba(124, 58,237, 0.22);
+      animation: bg-drift-2 28s ease-in-out infinite;
+      animation-delay: -8s;
+    }
+    /* Blob 3 — medium, center-left */
+    #bg-b3 {
+      width: 430px; height: 430px;
+      top: 34%; left: 20%;
+      background-color: rgba( 56,217,192, 0.09);
+      animation: bg-drift-3 24s ease-in-out infinite;
+      animation-delay: -15s;
+    }
+    /* Blob 4 — small, upper-right */
+    #bg-b4 {
+      width: 310px; height: 310px;
+      top: 13%; right: 7%;
+      background-color: rgba(167,139,250, 0.15);
+      animation: bg-drift-4 19s ease-in-out infinite;
+      animation-delay: -5s;
+    }
+
+    /* Aurora — wide horizontal sweep across the top, very blurred */
+    #bg-aurora {
+      position: absolute;
+      width: 160%; height: 55%;
+      top: -12%; left: -30%;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.12;
+      background-color: rgba(108,142,247, 0.72);
+      will-change: transform;
+      animation: bg-aurora-drift 34s ease-in-out infinite;
+      transition: background-color 3s ease-in-out, opacity 3s ease-in-out;
+    }
+
+    /* ── Phase-responsive blob + aurora colors ─────────────────── */
+
+    /* Inhale — blue */
+    body[data-phase="inhale"] #bg-b1     { background-color: rgba( 54,122,255, 0.36); }
+    body[data-phase="inhale"] #bg-b2     { background-color: rgba( 99,148,255, 0.22); }
+    body[data-phase="inhale"] #bg-b3     { background-color: rgba(100,170,255, 0.16); }
+    body[data-phase="inhale"] #bg-b4     { background-color: rgba(147,197,253, 0.18); }
+    body[data-phase="inhale"] #bg-aurora { background-color: rgba( 76,142,247, 0.80); opacity: 0.15; }
+
+    /* Hold — purple */
+    body[data-phase="hold"] #bg-b1     { background-color: rgba(124, 58,237, 0.38); }
+    body[data-phase="hold"] #bg-b2     { background-color: rgba(167,139,250, 0.26); }
+    body[data-phase="hold"] #bg-b3     { background-color: rgba(139, 92,246, 0.18); }
+    body[data-phase="hold"] #bg-b4     { background-color: rgba(196,181,253, 0.20); }
+    body[data-phase="hold"] #bg-aurora { background-color: rgba(124, 58,237, 0.82); opacity: 0.15; }
+
+    /* Hold-empty — rose */
+    body[data-phase="hold-empty"] #bg-b1     { background-color: rgba(192, 38,211, 0.34); }
+    body[data-phase="hold-empty"] #bg-b2     { background-color: rgba(244,114,182, 0.24); }
+    body[data-phase="hold-empty"] #bg-b3     { background-color: rgba(244,114,182, 0.14); }
+    body[data-phase="hold-empty"] #bg-b4     { background-color: rgba(192, 38,211, 0.18); }
+    body[data-phase="hold-empty"] #bg-aurora { background-color: rgba(192, 38,211, 0.78); opacity: 0.14; }
+
+    /* Exhale — teal/green */
+    body[data-phase="exhale"] #bg-b1     { background-color: rgba(  5,150,105, 0.34); }
+    body[data-phase="exhale"] #bg-b2     { background-color: rgba( 56,217,192, 0.26); }
+    body[data-phase="exhale"] #bg-b3     { background-color: rgba( 56,217,192, 0.18); }
+    body[data-phase="exhale"] #bg-b4     { background-color: rgba( 34,211,238, 0.16); }
+    body[data-phase="exhale"] #bg-aurora { background-color: rgba( 56,217,192, 0.75); opacity: 0.13; }
+
+    /* Hum — amber */
+    body[data-phase="hum"] #bg-b1     { background-color: rgba(217,119,  6, 0.32); }
+    body[data-phase="hum"] #bg-b2     { background-color: rgba(251,191, 36, 0.22); }
+    body[data-phase="hum"] #bg-b3     { background-color: rgba(251,191, 36, 0.14); }
+    body[data-phase="hum"] #bg-b4     { background-color: rgba(245,158, 11, 0.18); }
+    body[data-phase="hum"] #bg-aurora { background-color: rgba(217,119,  6, 0.75); opacity: 0.14; }
+
+    /* Relax — emerald */
+    body[data-phase="relax"] #bg-b1     { background-color: rgba(  5,150,105, 0.30); }
+    body[data-phase="relax"] #bg-b2     { background-color: rgba( 52,211,153, 0.22); }
+    body[data-phase="relax"] #bg-b3     { background-color: rgba( 52,211,153, 0.14); }
+    body[data-phase="relax"] #bg-b4     { background-color: rgba(110,231,183, 0.16); }
+    body[data-phase="relax"] #bg-aurora { background-color: rgba( 52,211,153, 0.72); opacity: 0.13; }
+
+    /* ── Drift keyframes ─────────────────────────────────────────── */
+    @keyframes bg-drift-1 {
+      0%,100% { transform: translate(  0px,   0px) scale(1.00); }
+      33%     { transform: translate( 60px, -50px) scale(1.06); }
+      66%     { transform: translate(-40px,  55px) scale(0.94); }
+    }
+    @keyframes bg-drift-2 {
+      0%,100% { transform: translate(  0px,   0px) scale(1.00); }
+      28%     { transform: translate(-55px, -35px) scale(1.05); }
+      62%     { transform: translate( 45px,  48px) scale(0.96); }
+    }
+    @keyframes bg-drift-3 {
+      0%,100% { transform: translate(  0px,   0px) scale(1.00); }
+      42%     { transform: translate(-45px, -65px) scale(1.08); }
+      78%     { transform: translate( 35px,  25px) scale(0.92); }
+    }
+    @keyframes bg-drift-4 {
+      0%,100% { transform: translate(  0px,   0px) scale(1.00); }
+      38%     { transform: translate( 55px,  40px) scale(1.10); }
+      72%     { transform: translate(-25px, -40px) scale(0.90); }
+    }
+    @keyframes bg-aurora-drift {
+      0%,100% { transform: translateX(   0%) skewX(   0deg) translateY(  0px); }
+      25%     { transform: translateX( 4.0%) skewX( 2.5deg) translateY(-20px); }
+      55%     { transform: translateX(-3.0%) skewX(-1.5deg) translateY( 15px); }
+      80%     { transform: translateX( 2.0%) skewX( 1.0deg) translateY(-10px); }
+    }
+
+    /* ============================================================
+       VOLUME SLIDER
+    ============================================================ */
+
+    /* Override settings-row flex direction for slider rows */
+    .vol-slider-row {
+      flex-direction: column;
+      align-items:    flex-start;
+      gap:            var(--space-3);
+      padding-bottom: var(--space-4);
+    }
+
+    /* Range input — teal (tones) */
+    .vol-slider {
+      -webkit-appearance: none;
+      appearance:         none;
+      width:              100%;
+      height:             4px;
+      border-radius:      var(--radius-full);
+      outline:            none;
+      cursor:             pointer;
+      background: linear-gradient(
+        to right,
+        var(--color-accent-teal)  0%,
+        var(--color-accent-teal)  var(--fill, 70%),
+        rgba(255,255,255,0.11)    var(--fill, 70%),
+        rgba(255,255,255,0.11)    100%
+      );
+    }
+
+    /* Range input — violet variant (voice) */
+    .vol-slider--voice {
+      background: linear-gradient(
+        to right,
+        var(--color-accent-violet) 0%,
+        var(--color-accent-violet) var(--fill, 80%),
+        rgba(255,255,255,0.11)     var(--fill, 80%),
+        rgba(255,255,255,0.11)     100%
+      );
+    }
+
+    /* Thumb — WebKit / Blink */
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width:        18px; height: 18px;
+      border-radius: 50%;
+      background:   var(--color-accent-teal);
+      cursor:       pointer;
+      box-shadow:   0 0 8px rgba(56,217,192,0.55);
+      transition:   transform var(--dur-fast) var(--ease-spring),
+                    box-shadow var(--dur-fast) ease;
+    }
+    .vol-slider::-webkit-slider-thumb:hover {
+      transform:  scale(1.25);
+      box-shadow: 0 0 14px rgba(56,217,192,0.80);
+    }
+    .vol-slider--voice::-webkit-slider-thumb {
+      background:  var(--color-accent-violet);
+      box-shadow:  0 0 8px rgba(167,139,250,0.55);
+    }
+    .vol-slider--voice::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 14px rgba(167,139,250,0.80);
+    }
+
+    /* Thumb — Firefox */
+    .vol-slider::-moz-range-thumb {
+      width: 18px; height: 18px;
+      border: none; border-radius: 50%;
+      background:   var(--color-accent-teal);
+      cursor:       pointer;
+      box-shadow:   0 0 8px rgba(56,217,192,0.55);
+    }
+    .vol-slider--voice::-moz-range-thumb {
+      background:  var(--color-accent-violet);
+      box-shadow:  0 0 8px rgba(167,139,250,0.55);
+    }
+
+    /* Firefox track fill */
+    .vol-slider::-moz-range-progress {
+      background-color: var(--color-accent-teal);
+      height: 4px; border-radius: var(--radius-full);
+    }
+    .vol-slider--voice::-moz-range-progress {
+      background-color: var(--color-accent-violet);
+    }
+
+    /* ============================================================
+       PARTICLE CANVAS
+    ============================================================ */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* ============================================================
+       LOADING SCREEN
+    ============================================================ */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      background: var(--color-bg-primary);
+      transition: opacity 0.65s ease-out, visibility 0.65s ease-out;
+    }
+    #loading-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--gradient-orb);
+      box-shadow: 0 0 40px rgba(108,142,247,0.5), 0 0 80px rgba(108,142,247,0.18);
+      animation: loader-breathe 2.2s ease-in-out infinite;
+    }
+    @keyframes loader-breathe {
+      0%, 100% { transform: scale(0.85); box-shadow: 0 0 28px rgba(108,142,247,0.38), 0 0 56px rgba(108,142,247,0.14); }
+      50%       { transform: scale(1.14); box-shadow: 0 0 60px rgba(108,142,247,0.65), 0 0 110px rgba(108,142,247,0.24); }
+    }
+    .loader-text {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.92);
+    }
+    .loader-sub {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.42);
+      letter-spacing: 0.025em;
+    }
+    .loader-error {
+      font-size: var(--text-sm);
+      color: var(--color-accent-rose);
+      text-align: center;
+      max-width: 300px;
+      display: none;
+    }
+    #loading-screen.has-error .loader-sub  { display: none; }
+    #loading-screen.has-error .loader-error { display: block; }
+    #loading-screen.has-error .loader-orb  { animation: none; opacity: 0.45; }
+
+    /* ============================================================
+       ZEN MODE
+    ============================================================ */
+    body.zen-mode .app-header,
+    body.zen-mode section[aria-label="Select breathing technique"],
+    body.zen-mode .technique-detail-card,
+    body.zen-mode .sections-stack,
+    body.zen-mode .app-footer,
+    body.zen-mode .state-indicator,
+    body.zen-mode .session-meta,
+    body.zen-mode .flex.items-center.gap-2,
+    body.zen-mode .presets-wrap,
+    body.zen-mode .kbd-hints { display: none !important; }
+    body.zen-mode .app-container { padding-top: 0; max-width: 100vw; }
+    body.zen-mode .page-body {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.zen-mode .center-col {
+      width: 100%;
+      max-width: 460px;
+      align-items: center;
+      gap: var(--space-6);
+    }
+    body.zen-mode .controls-card {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+    }
+    body.zen-mode .controls-row { justify-content: center; }
+    #zen-exit {
+      position: fixed;
+      bottom: var(--space-8);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      padding: var(--space-3) var(--space-6);
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.55);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.4s ease, background 0.2s ease, color 0.2s ease;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    #zen-exit:hover { background: rgba(255,255,255,0.13); color: rgba(255,255,255,0.88); }
+    #zen-exit.zen-hidden { opacity: 0; pointer-events: none; }
+
+    /* ============================================================
+       SESSION PRESETS
+    ============================================================ */
+    .presets-wrap {
+      padding: var(--space-3) var(--space-5) var(--space-4);
+      border-top: 1px solid rgba(255,255,255,0.055);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .preset-btn {
+      padding: 4px var(--space-3);
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: rgba(255,255,255,0.55);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .preset-btn:hover { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9); }
+    .preset-btn--active {
+      background: rgba(108,142,247,0.18);
+      border-color: rgba(108,142,247,0.42);
+      color: var(--color-accent-blue);
+    }
+    .preset-custom-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .preset-custom-input {
+      width: 68px;
+      padding: 4px var(--space-3);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.88);
+      font-size: var(--text-sm);
+      font-family: inherit;
+      text-align: center;
+    }
+    .preset-custom-input:focus { outline: none; border-color: rgba(108,142,247,0.5); }
+
+    /* ============================================================
+       DAILY GOAL
+    ============================================================ */
+    .goal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+    .goal-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+    .goal-stats-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-2);
+    }
+    .goal-today {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      transition: color 0.3s ease;
+    }
+    .goal-divider { font-size: var(--text-base); color: rgba(255,255,255,0.3); }
+    .goal-target  { font-size: var(--text-lg); color: rgba(255,255,255,0.45); }
+    .goal-label   { font-size: var(--text-xs); color: rgba(255,255,255,0.35); margin-left: var(--space-1); }
+    .goal-bar-track {
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-violet));
+      width: 0%;
+      transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .goal-bar-fill.goal-complete {
+      background: linear-gradient(90deg, var(--color-accent-teal), #4ade80);
+    }
+    .goal-sub {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.38);
+    }
+    .goal-edit-btn {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.3);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px var(--space-2);
+      border-radius: var(--radius-xs);
+      font-family: inherit;
+      transition: color 0.15s;
+    }
+    .goal-edit-btn:hover { color: rgba(255,255,255,0.7); }
+    .goal-edit-row {
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .goal-edit-row.visible { display: flex; }
+    .goal-edit-input {
+      width: 62px;
+      padding: 4px var(--space-3);
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.88);
+      font-size: var(--text-sm);
+      font-family: inherit;
+      text-align: center;
+    }
+    .goal-edit-input:focus { outline: none; border-color: rgba(108,142,247,0.5); }
+    .goal-save-btn {
+      padding: 4px var(--space-4);
+      border-radius: var(--radius-full);
+      background: rgba(108,142,247,0.18);
+      border: 1px solid rgba(108,142,247,0.38);
+      color: var(--color-accent-blue);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .goal-save-btn:hover { background: rgba(108,142,247,0.28); }
+
+    /* ============================================================
+       KEYBOARD HINTS
+    ============================================================ */
+    .kbd-hints {
+      display: flex;
+      gap: var(--space-4);
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: var(--space-4) 0 0;
+      opacity: 0.35;
+    }
+    .kbd-hint {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.03em;
+    }
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    /* ============================================================
+       COMPLETION OVERLAY
+    ============================================================ */
+    #complete-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      background: rgba(8,8,16,0.78);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+      padding: var(--space-8);
+      text-align: center;
+    }
+    #complete-overlay.visible { opacity: 1; pointer-events: all; }
+    .complete-emoji {
+      font-size: 56px;
+      line-height: 1;
+      animation: co-bounce 0.55s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    @keyframes co-bounce {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .complete-title {
+      font-size: var(--text-3xl);
+      font-weight: 700;
+      color: rgba(255,255,255,0.94);
+    }
+    .complete-sub {
+      font-size: var(--text-base);
+      color: rgba(255,255,255,0.52);
+      max-width: 320px;
+    }
+    .complete-stats {
+      display: flex;
+      gap: var(--space-8);
+    }
+    .complete-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    .complete-stat__val {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+    }
+    .complete-stat__lbl {
+      font-size: 10px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .complete-actions { display: flex; gap: var(--space-3); }
+    .complete-btn {
+      padding: var(--space-3) var(--space-7);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .complete-btn--primary {
+      background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-violet));
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 22px rgba(108,142,247,0.38);
+    }
+    .complete-btn--primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(108,142,247,0.52);
+    }
+    .complete-btn--ghost {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.6);
+    }
+    .complete-btn--ghost:hover { background: rgba(255,255,255,0.11); color: rgba(255,255,255,0.9); }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" role="status" aria-live="polite" aria-label="Loading Breathe">
+    <div class="loader-orb" aria-hidden="true"></div>
+    <div class="loader-text">Breathe</div>
+    <div class="loader-sub">Preparing your session…</div>
+    <div class="loader-error" role="alert" aria-live="assertive"></div>
+  </div>
+
+  <div class="app-shell">
+    <div class="app-container">
+
+      <!-- ═══════════════════════════════════════════
+           APP HEADER
+      ══════════════════════════════════════════════ -->
+      <header class="app-header" role="banner">
+
+        <div class="app-logo">
+          <div class="app-logo__icon" aria-hidden="true">
+            <!-- Brand mark: two concentric circles -->
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="7.5" stroke="rgba(255,255,255,0.7)" stroke-width="1.4"/>
+              <circle cx="10" cy="10" r="3.5"  fill="white"                  fill-opacity="0.92"/>
+            </svg>
+          </div>
+          <div class="app-logo__text">
+            <div class="app-logo__name">Breathe</div>
+            <div class="app-logo__sub">Mindful Breathing</div>
+          </div>
+        </div>
+
+        <nav class="header-actions" aria-label="App actions">
+          <button class="icon-btn" aria-label="Notifications">
+            <!-- Bell icon -->
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </button>
+          <button class="icon-btn" aria-label="Your profile">
+            <!-- Person icon -->
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+        </nav>
+      </header>
+
+      <!-- ═══════════════════════════════════════════
+           PAGE BODY (responsive grid)
+      ══════════════════════════════════════════════ -->
+      <div class="page-body">
+
+        <!-- ─────────────────────────────────────────
+             CENTER COLUMN
+        ────────────────────────────────────────────── -->
+        <div class="center-col">
+
+          <!-- ═══════════════════════════════════════
+               MAIN BREATHING AREA
+          ════════════════════════════════════════════ -->
+          <main class="main-area" role="main" aria-label="Breathing practice area">
+
+            <!-- Phase Indicator -->
+            <div class="phase-indicator">
+              <p class="phase-eyebrow">Current Phase</p>
+              <h1 class="phase-heading" id="phase-heading">Ready to Begin</h1>
+            </div>
+
+            <!-- ═══════════════════════════════════════
+                 BREATHING ORB + CIRCULAR RING
+            ════════════════════════════════════════════ -->
+            <div class="orb-stage" role="img" aria-label="Breathing orb — shows current breath phase">
+
+              <!-- Ambient glow -->
+              <div class="orb-ambient" aria-hidden="true"></div>
+
+              <!-- Outer decorative ring (ring placeholder) -->
+              <div class="ring-outer" aria-hidden="true"></div>
+
+              <!-- Inner decorative ring (ring placeholder) -->
+              <div class="ring-inner" aria-hidden="true"></div>
+
+              <!-- SVG Circular Progress Ring Placeholder -->
+              <div class="ring-svg-wrapper" aria-hidden="true">
+                <svg class="ring-svg" viewBox="0 0 228 228" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="arcGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%"   stop-color="#6c8ef7" stop-opacity="1"/>
+                      <stop offset="100%" stop-color="#a78bfa" stop-opacity="1"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- track -->
+                  <circle class="ring-track"   cx="114" cy="114" r="110"/>
+                  <!-- progress arc — ~35% fill as placeholder -->
+                  <circle class="ring-arc"     cx="114" cy="114" r="110"
+                    stroke-dasharray="691.2"
+                    stroke-dashoffset="449.3"/>
+                </svg>
+              </div>
+
+              <!-- The Orb -->
+              <div class="breathing-orb">
+                <span class="orb-eyebrow" id="orb-eyebrow">Cycles</span>
+                <span class="orb-count"   id="orb-count">0</span>
+              </div>
+
+            </div>
+            <!-- End orb-stage -->
+
+            <!-- Active technique badges — updated by JS on selection -->
+            <div class="flex items-center gap-2">
+              <span class="badge" id="badge-name">Box Breathing</span>
+              <span class="badge badge--teal" id="badge-pattern">4 · 4 · 4 · 4</span>
+            </div>
+
+          </main>
+
+          <!-- ═══════════════════════════════════════
+               TECHNIQUE SELECTOR PLACEHOLDER
+          ════════════════════════════════════════════ -->
+          <section aria-label="Select breathing technique" class="w-full">
+            <div class="section-header">
+              <span class="section-label">Technique</span>
+              <button class="icon-btn" aria-label="Browse all techniques"
+                style="width: 28px; height: 28px; border-radius: var(--radius-xs);">
+                <!-- Chevron right -->
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Populated dynamically by JS -->
+            <div class="technique-scroll" id="technique-list" role="list" aria-label="Breathing techniques"></div>
+          </section>
+
+          <!-- ═══════════════════════════════════════
+               TECHNIQUE DETAIL
+          ════════════════════════════════════════════ -->
+          <section class="w-full" aria-label="Selected technique details">
+            <div class="glass-card technique-detail-card">
+
+              <div class="detail-header">
+                <div>
+                  <h2 class="detail-name" id="detail-name"></h2>
+                  <p class="detail-description" id="detail-description"></p>
+                </div>
+                <span class="badge" id="detail-purpose-badge" style="flex-shrink:0;"></span>
+              </div>
+
+              <div>
+                <div class="detail-sub-title">Phase Pattern</div>
+                <div class="phase-pattern" id="detail-phases" role="list"></div>
+              </div>
+
+              <div>
+                <div class="detail-sub-title">Benefits</div>
+                <ul class="benefits-list" id="detail-benefits" role="list"></ul>
+              </div>
+
+              <div>
+                <div class="detail-sub-title">Recommended For</div>
+                <p class="detail-recommended" id="detail-recommended"></p>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════
+               SESSION CONTROLS PLACEHOLDER
+          ════════════════════════════════════════════ -->
+          <section class="w-full" aria-label="Session controls">
+
+            <div class="glass-card controls-card">
+
+              <!-- Session state indicator -->
+              <div class="state-indicator" aria-live="polite" aria-atomic="true">
+                <span class="state-dot" aria-hidden="true"></span>
+                <span class="state-label" id="state-label">Idle</span>
+              </div>
+
+              <!-- Playback buttons -->
+              <div class="controls-row" role="toolbar" aria-label="Playback controls">
+
+                <!-- Reset — disabled until paused or completed -->
+                <button class="ctrl-btn" id="btn-reset"
+                        aria-label="Reset session" disabled>
+                  <div class="ctrl-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="1 4 1 10 7 10"/>
+                      <path d="M3.51 15a9 9 0 1 0 .49-4.65"/>
+                    </svg>
+                  </div>
+                  <span class="ctrl-label">Reset</span>
+                </button>
+
+                <!-- Primary — morphs: Start → Pause → Resume → Start Again -->
+                <button class="ctrl-btn ctrl-btn--play" id="btn-primary"
+                        aria-label="Start session">
+                  <div class="ctrl-icon" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                  </div>
+                  <span class="ctrl-label">Start</span>
+                </button>
+
+                <!-- Stop — disabled until running or paused -->
+                <button class="ctrl-btn" id="btn-stop"
+                        aria-label="Stop session" disabled>
+                  <div class="ctrl-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    </svg>
+                  </div>
+                  <span class="ctrl-label">Stop</span>
+                </button>
+
+              </div>
+
+              <!-- Session metadata + cycle progress -->
+              <div class="session-meta">
+                <div class="session-meta__info">
+                  <span class="section-label session-meta__title">Session Duration</span>
+                  <div class="session-meta__value">5 minutes · 10 cycles</div>
+                </div>
+                <div class="cycle-track" aria-label="Cycle progress: 0 of 10 complete" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10">
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                  <div class="cycle-pip"></div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+        <!-- End center-col -->
+
+        <!-- ─────────────────────────────────────────
+             SIDE COLUMN — Statistics, Settings, Zen
+        ────────────────────────────────────────────── -->
+        <div class="sections-stack">
+
+          <!-- ═══════════════════════════════════════
+               STATISTICS PLACEHOLDER
+          ════════════════════════════════════════════ -->
+          <section aria-label="Session statistics">
+            <div class="section-header">
+              <span class="section-label">Statistics</span>
+              <span class="badge">This Week</span>
+            </div>
+
+            <div class="stats-grid" role="list">
+              <article class="glass-card glass-card--sm stat-card" role="listitem">
+                <div class="stat-emoji" aria-hidden="true">🔥</div>
+                <div class="stat-value">7</div>
+                <div class="stat-label">Day Streak</div>
+              </article>
+              <article class="glass-card glass-card--sm stat-card" role="listitem">
+                <div class="stat-emoji" aria-hidden="true">🧘</div>
+                <div class="stat-value">24</div>
+                <div class="stat-label">Sessions</div>
+              </article>
+              <article class="glass-card glass-card--sm stat-card" role="listitem">
+                <div class="stat-emoji" aria-hidden="true">⏱</div>
+                <div class="stat-value">3.2h</div>
+                <div class="stat-label">Total Time</div>
+              </article>
+            </div>
+
+            <!-- Weekly bar chart -->
+            <div class="glass-card chart-card">
+              <div class="flex items-center justify-between">
+                <span class="text-sm weight-medium">Weekly Activity</span>
+                <span class="text-xs text-muted">Jun 2026</span>
+              </div>
+              <div class="chart-bars" role="img" aria-label="Bar chart of weekly session activity">
+                <div class="bar bar--fill" style="height:44%;"  aria-label="Monday"></div>
+                <div class="bar bar--fill" style="height:72%;"  aria-label="Tuesday"></div>
+                <div class="bar bar--fill" style="height:36%;"  aria-label="Wednesday"></div>
+                <div class="bar bar--fill" style="height:88%;"  aria-label="Thursday"></div>
+                <div class="bar bar--fill" style="height:60%;"  aria-label="Friday"></div>
+                <div class="bar bar--fill" style="height:52%;"  aria-label="Saturday"></div>
+                <div class="bar bar--today" style="height:28%;" aria-label="Today — Sunday"></div>
+              </div>
+              <div class="chart-days" aria-hidden="true">
+                <span class="chart-day-label">M</span>
+                <span class="chart-day-label">T</span>
+                <span class="chart-day-label">W</span>
+                <span class="chart-day-label">T</span>
+                <span class="chart-day-label">F</span>
+                <span class="chart-day-label">S</span>
+                <span class="chart-day-label chart-day-label--today">S</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════
+               SETTINGS PLACEHOLDER
+          ════════════════════════════════════════════ -->
+          <section aria-label="App settings">
+            <div class="section-header">
+              <span class="section-label">Settings</span>
+            </div>
+
+            <div class="glass-card settings-card" role="list">
+
+              <!-- Session Duration -->
+              <div class="settings-row" role="listitem" tabindex="0" aria-label="Session duration: 5 minutes">
+                <div class="settings-row__left">
+                  <div class="settings-icon settings-icon--blue" aria-hidden="true">⏳</div>
+                  <div>
+                    <div class="settings-row__title">Session Duration</div>
+                    <div class="settings-row__sub">Set your practice length</div>
+                  </div>
+                </div>
+                <div class="settings-row__right">
+                  <span>5 min</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Ambient Sounds -->
+              <div class="settings-row" role="listitem" tabindex="0" aria-label="Ambient sounds: Ocean Waves">
+                <div class="settings-row__left">
+                  <div class="settings-icon settings-icon--teal" aria-hidden="true">🎵</div>
+                  <div>
+                    <div class="settings-row__title">Ambient Sounds</div>
+                    <div class="settings-row__sub">Background audio during session</div>
+                  </div>
+                </div>
+                <div class="settings-row__right">
+                  <span>Ocean</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Haptic Feedback — ON -->
+              <div class="settings-row" role="listitem" tabindex="0" aria-label="Haptic feedback: on">
+                <div class="settings-row__left">
+                  <div class="settings-icon settings-icon--rose" aria-hidden="true">📳</div>
+                  <div>
+                    <div class="settings-row__title">Haptic Feedback</div>
+                    <div class="settings-row__sub">Vibrate on phase change</div>
+                  </div>
+                </div>
+                <div class="settings-row__right">
+                  <div class="toggle toggle--on" role="switch" aria-checked="true" aria-label="Haptic feedback">
+                    <div class="toggle__knob"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Keep Screen On — OFF -->
+              <div class="settings-row" role="listitem" tabindex="0" aria-label="Keep screen on: off">
+                <div class="settings-row__left">
+                  <div class="settings-icon settings-icon--amber" aria-hidden="true">☀️</div>
+                  <div>
+                    <div class="settings-row__title">Keep Screen On</div>
+                    <div class="settings-row__sub">Prevent sleep during session</div>
+                  </div>
+                </div>
+                <div class="settings-row__right">
+                  <div class="toggle" role="switch" aria-checked="false" aria-label="Keep screen on">
+                    <div class="toggle__knob"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Voice Guidance — ON -->
+              <div class="settings-row" role="listitem" tabindex="0" aria-label="Voice guidance: on">
+                <div class="settings-row__left">
+                  <div class="settings-icon settings-icon--violet" aria-hidden="true">🎙</div>
+                  <div>
+                    <div class="settings-row__title">Voice Guidance</div>
+                    <div class="settings-row__sub">Spoken phase cues</div>
+                  </div>
+                </div>
+                <div class="settings-row__right">
+                  <div class="toggle toggle--on" role="switch" aria-checked="true" aria-label="Voice guidance">
+                    <div class="toggle__knob"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ═══════════════════════════════════════
+               ZEN MODE PLACEHOLDER
+          ════════════════════════════════════════════ -->
+          <section aria-label="Zen mode">
+            <div class="section-header">
+              <span class="section-label">Focus</span>
+            </div>
+
+            <div class="glass-card zen-card">
+              <div class="zen-card-header">
+                <div class="flex items-center gap-3">
+                  <div class="zen-icon-box" aria-hidden="true">🌙</div>
+                  <div>
+                    <div class="zen-name">Zen Mode</div>
+                    <div class="zen-desc">Distraction-free breathing</div>
+                  </div>
+                </div>
+                <span class="badge badge--amber">Premium</span>
+              </div>
+
+              <div class="zen-features" aria-label="Zen mode features">
+                <span class="zen-chip">Full screen</span>
+                <span class="zen-chip">Hide UI</span>
+                <span class="zen-chip">Dark filter</span>
+                <span class="zen-chip">Auto-dim</span>
+                <span class="zen-chip">No distractions</span>
+              </div>
+
+              <button class="zen-enter-btn" aria-label="Enter Zen Mode">
+                Enter Zen Mode
+              </button>
+            </div>
+          </section>
+
+        </div>
+        <!-- End sections-stack / side col -->
+
+      </div>
+      <!-- End page-body -->
+
+      <!-- ═══════════════════════════════════════════
+           APP FOOTER
+      ══════════════════════════════════════════════ -->
+      <footer class="app-footer" role="contentinfo">
+        <nav class="bottom-nav" aria-label="Main navigation">
+
+          <div class="nav-item nav-item--active" role="link" tabindex="0" aria-label="Breathe — current page" aria-current="page">
+            <div class="nav-icon" aria-hidden="true">
+              <!-- Breath / rings icon -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+            </div>
+            <span>Breathe</span>
+          </div>
+
+          <div class="nav-item" role="link" tabindex="0" aria-label="Journal">
+            <div class="nav-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <span>Journal</span>
+          </div>
+
+          <div class="nav-item" role="link" tabindex="0" aria-label="Progress">
+            <div class="nav-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <span>Progress</span>
+          </div>
+
+          <div class="nav-item" role="link" tabindex="0" aria-label="Settings">
+            <div class="nav-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <span>Settings</span>
+          </div>
+
+        </nav>
+
+        <p class="footer-byline">Breathe · Part 1 Foundation · v0.1.0</p>
+      </footer>
+
+    </div>
+    <!-- End app-container -->
+  </div>
+  <!-- End app-shell -->
+
+  <script>
+    /* ============================================================
+       DATA MODELS — BREATHING TECHNIQUES
+    ============================================================ */
+
+    const TECHNIQUES = [
+      {
+        id: 'box',
+        name: 'Box Breathing',
+        shortName: 'Box',
+        purpose: 'Calm & Focus',
+        description: 'A Navy SEAL technique using four equal-count phases to regulate the autonomic nervous system, reduce acute stress, and restore sharp mental clarity under pressure.',
+        difficulty: 1,
+        icon: '⬜',
+        iconBg: 'rgba(108,142,247,0.13)',
+        badgeClass: '',
+        benefits: [
+          'Reduces cortisol and acute stress response',
+          'Improves focus and cognitive performance',
+          'Regulates the autonomic nervous system',
+          'Simple pattern — easy to remember anywhere',
+        ],
+        recommendedFor: 'Professionals under pressure, pre-performance anxiety, daily stress management, first responders.',
+        phases: [
+          { name: 'Inhale',     duration: 4, type: 'inhale'     },
+          { name: 'Hold',       duration: 4, type: 'hold'       },
+          { name: 'Exhale',     duration: 4, type: 'exhale'     },
+          { name: 'Hold Empty', duration: 4, type: 'hold-empty' },
+        ],
+      },
+      {
+        id: 'four-seven-eight',
+        name: '4-7-8 Breathing',
+        shortName: '4-7-8',
+        purpose: 'Sleep & Anxiety',
+        description: 'Developed by Dr. Andrew Weil, the extended exhale activates the parasympathetic nervous system and induces deep relaxation, making it one of the most effective techniques for sleep onset.',
+        difficulty: 2,
+        icon: '🌊',
+        iconBg: 'rgba(56,217,192,0.13)',
+        badgeClass: 'badge--teal',
+        benefits: [
+          'Accelerates sleep onset significantly',
+          'Reduces anxiety and panic responses',
+          'Lowers heart rate and blood pressure',
+          'Activates the parasympathetic relaxation response',
+        ],
+        recommendedFor: 'Insomnia, generalised anxiety, pre-sleep routine, panic management.',
+        phases: [
+          { name: 'Inhale',  duration: 4, type: 'inhale' },
+          { name: 'Hold',    duration: 7, type: 'hold'   },
+          { name: 'Exhale',  duration: 8, type: 'exhale' },
+        ],
+      },
+      {
+        id: 'coherent',
+        name: 'Coherent Breathing',
+        shortName: 'Coherent',
+        purpose: 'Heart Rate Variability',
+        description: 'Breathing at exactly 5 breaths per minute — 5 seconds in, 5 seconds out — synchronises cardiovascular and respiratory rhythms to maximise heart rate variability (HRV).',
+        difficulty: 1,
+        icon: '💛',
+        iconBg: 'rgba(251,191,36,0.13)',
+        badgeClass: 'badge--amber',
+        benefits: [
+          'Maximises heart rate variability (HRV)',
+          'Synchronises cardiovascular and respiratory rhythms',
+          'Reduces blood pressure over consistent practice',
+          'Enhances emotional regulation and resilience',
+        ],
+        recommendedFor: 'Cardiovascular health, meditation practitioners, emotional resilience training, athletes.',
+        phases: [
+          { name: 'Inhale',  duration: 5, type: 'inhale' },
+          { name: 'Exhale',  duration: 5, type: 'exhale' },
+        ],
+      },
+      {
+        id: 'physiological-sigh',
+        name: 'Physiological Sigh',
+        shortName: 'Phys. Sigh',
+        purpose: 'Rapid Stress Relief',
+        description: 'A double nasal inhale followed by a long exhale. Stanford neuroscientists found this to be the fastest single breath pattern for reducing real-time physiological stress.',
+        difficulty: 1,
+        icon: '😮‍💨',
+        iconBg: 'rgba(244,114,182,0.13)',
+        badgeClass: 'badge--rose',
+        benefits: [
+          'Fastest known method to reduce acute physiological stress',
+          'Re-inflates collapsed alveoli that accumulate under stress',
+          'Rapidly reduces CO₂ and rebalances blood gases',
+          'Discreet — effective in any social situation',
+        ],
+        recommendedFor: 'Real-time stress spikes, pre-presentation nerves, sudden anxiety, post-exertion recovery.',
+        phases: [
+          { name: 'Inhale',       duration: 4, type: 'inhale' },
+          { name: 'Inhale Again', duration: 2, type: 'inhale' },
+          { name: 'Long Exhale',  duration: 8, type: 'exhale' },
+        ],
+      },
+      {
+        id: 'bhramari',
+        name: 'Bhramari',
+        shortName: 'Bhramari',
+        purpose: 'Deep Calm & Meditation',
+        description: 'The "Humming Bee" breath from yogic tradition. Internal vibration during the humming exhale directly stimulates the vagus nerve, creating profound mental stillness and emotional balance.',
+        difficulty: 2,
+        icon: '🐝',
+        iconBg: 'rgba(167,139,250,0.13)',
+        badgeClass: '',
+        benefits: [
+          'Stimulates the vagus nerve through resonant vibration',
+          'Reduces blood pressure and slows heart rate',
+          'Calms the limbic system and emotional reactivity',
+          'Deepens concentration and meditative states',
+        ],
+        recommendedFor: 'Meditation practitioners, high blood pressure, emotional overwhelm, tinnitus symptom relief.',
+        phases: [
+          { name: 'Inhale',  duration: 4, type: 'inhale' },
+          { name: 'Hum',     duration: 8, type: 'hum'    },
+        ],
+      },
+      {
+        id: 'military-sleep',
+        name: 'Military Sleep',
+        shortName: 'Military',
+        purpose: 'Sleep Induction',
+        description: 'A U.S. Army protocol designed to allow soldiers to fall asleep in under 2 minutes regardless of environment. Pairs slow diaphragmatic breathing with progressive body-scanning relaxation.',
+        difficulty: 2,
+        icon: '🌙',
+        iconBg: 'rgba(108,142,247,0.10)',
+        badgeClass: '',
+        benefits: [
+          'Induces sleep rapidly in high-stress environments',
+          'Clears mental chatter and racing thoughts',
+          'Combines breathwork with progressive muscle relaxation',
+          'Effective in under 2 minutes after regular practice',
+        ],
+        recommendedFor: 'Insomnia, shift workers, high-stress professions, jet lag and travel-related sleep disruption.',
+        phases: [
+          { name: 'Exhale', duration: 4, type: 'exhale'     },
+          { name: 'Relax',  duration: 2, type: 'relax'      },
+          { name: 'Inhale', duration: 4, type: 'inhale'     },
+          { name: 'Hold',   duration: 2, type: 'hold-empty' },
+        ],
+      },
+      {
+        id: 'diaphragmatic',
+        name: 'Diaphragmatic',
+        shortName: 'Deep',
+        purpose: 'Foundation Breathing',
+        description: 'Belly breathing that fully engages the diaphragm rather than the chest. The foundation of all breathwork — corrects dysfunctional shallow breathing patterns reinforced by chronic stress.',
+        difficulty: 1,
+        icon: '🫁',
+        iconBg: 'rgba(167,139,250,0.13)',
+        badgeClass: '',
+        benefits: [
+          'Corrects habitual chest breathing and breath-holding',
+          'Strengthens the diaphragm muscle over time',
+          'Increases oxygen exchange efficiency per breath',
+          'Reduces tension in the neck, shoulders, and chest',
+        ],
+        recommendedFor: 'Complete beginners, COPD recovery, chronic stress, singers and athletes, public speaking.',
+        phases: [
+          { name: 'Inhale',  duration: 4, type: 'inhale' },
+          { name: 'Hold',    duration: 1, type: 'hold'   },
+          { name: 'Exhale',  duration: 6, type: 'exhale' },
+        ],
+      },
+    ];
+
+    /* ============================================================
+       PHASE STYLE MAP
+    ============================================================ */
+
+    const PHASE_STYLE = {
+      'inhale':     { labelColor: '#8b9cf4', border: 'rgba(108,142,247,0.30)', bg: 'rgba(108,142,247,0.08)' },
+      'hold':       { labelColor: '#a78bfa', border: 'rgba(167,139,250,0.28)', bg: 'rgba(167,139,250,0.07)' },
+      'exhale':     { labelColor: '#38d9c0', border: 'rgba(56,217,192,0.28)',  bg: 'rgba(56,217,192,0.07)'  },
+      'hold-empty': { labelColor: '#f472b6', border: 'rgba(244,114,182,0.24)', bg: 'rgba(244,114,182,0.06)' },
+      'hum':        { labelColor: '#fbbf24', border: 'rgba(251,191,36,0.28)',  bg: 'rgba(251,191,36,0.07)'  },
+      'relax':      { labelColor: '#6ee7b7', border: 'rgba(110,231,183,0.24)', bg: 'rgba(110,231,183,0.06)' },
+    };
+
+    const DIFFICULTY_LABELS = ['', 'Beginner', 'Intermediate', 'Advanced'];
+
+    /* ============================================================
+       STATE
+    ============================================================ */
+
+    let activeId = 'box';
+
+    /* ============================================================
+       HELPERS
+    ============================================================ */
+
+    function patternString(phases) {
+      return phases.map(p => p.duration).join(' · ');
+    }
+
+    /* ============================================================
+       RENDER — TECHNIQUE CARD LIST
+    ============================================================ */
+
+    function renderTechniqueList() {
+      const list = document.getElementById('technique-list');
+
+      list.innerHTML = TECHNIQUES.map(t => {
+        const isActive = t.id === activeId;
+        const dots = [1, 2, 3].map(i =>
+          `<div class="dot${i <= t.difficulty ? ' dot--on' : ''}"></div>`
+        ).join('');
+
+        return `
+          <article
+            class="glass-card glass-card--sm technique-card${isActive ? ' technique-card--active' : ''}"
+            role="listitem"
+            aria-label="${t.name}${isActive ? ' — selected' : ''}"
+            aria-current="${isActive}"
+            data-id="${t.id}"
+            tabindex="0"
+          >
+            <div class="technique-icon-box" style="background:${t.iconBg};">${t.icon}</div>
+            <div class="technique-name">${t.shortName}</div>
+            <div class="technique-ratio">${patternString(t.phases)}</div>
+            <div class="technique-dots" aria-label="Difficulty: ${DIFFICULTY_LABELS[t.difficulty]}">${dots}</div>
+          </article>`;
+      }).join('');
+
+      list.querySelectorAll('[data-id]').forEach(card => {
+        card.addEventListener('click', () => selectTechnique(card.dataset.id));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectTechnique(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       RENDER — TECHNIQUE DETAIL PANEL
+    ============================================================ */
+
+    function updateDetailPanel(t) {
+      // Header
+      document.getElementById('detail-name').textContent = t.name;
+      document.getElementById('detail-description').textContent = t.description;
+
+      const purposeBadge = document.getElementById('detail-purpose-badge');
+      purposeBadge.textContent = t.purpose;
+      purposeBadge.className = ['badge', t.badgeClass].filter(Boolean).join(' ');
+
+      // Phase pills
+      document.getElementById('detail-phases').innerHTML = t.phases.map(p => {
+        const s = PHASE_STYLE[p.type] || PHASE_STYLE['inhale'];
+        return `
+          <div class="phase-pill" role="listitem"
+               style="background:${s.bg}; border-color:${s.border};">
+            <span class="phase-pill__type" style="color:${s.labelColor};">${p.name}</span>
+            <span class="phase-pill__duration">${p.duration}</span>
+            <span class="phase-pill__unit">sec</span>
+          </div>`;
+      }).join('');
+
+      // Benefits
+      document.getElementById('detail-benefits').innerHTML = t.benefits.map(b =>
+        `<li class="benefit-item" role="listitem">
+           <div class="benefit-dot" aria-hidden="true"></div>
+           <span>${b}</span>
+         </li>`
+      ).join('');
+
+      // Recommended for
+      document.getElementById('detail-recommended').textContent = t.recommendedFor;
+    }
+
+    /* ============================================================
+       RENDER — HEADER BADGES
+    ============================================================ */
+
+    function updateBadges(t) {
+      document.getElementById('badge-name').textContent = t.name;
+
+      const patternBadge = document.getElementById('badge-pattern');
+      patternBadge.textContent = patternString(t.phases);
+      patternBadge.className = ['badge', t.badgeClass].filter(Boolean).join(' ');
+    }
+
+    /* ============================================================
+       SELECT TECHNIQUE
+    ============================================================ */
+
+    function selectTechnique(id) {
+      const t = TECHNIQUES.find(x => x.id === id);
+      if (!t) return;
+
+      activeId = id;
+      renderTechniqueList();
+      updateBadges(t);
+      updateDetailPanel(t);
+
+      // Scroll selected card into view within the horizontal list
+      const activeCard = document.querySelector(`[data-id="${id}"]`);
+      if (activeCard) {
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    /* ============================================================
+       SESSION STATE MACHINE
+    ============================================================ */
+
+    const STATES = {
+      IDLE:      'idle',
+      RUNNING:   'running',
+      PAUSED:    'paused',
+      COMPLETED: 'completed',
+    };
+
+    // UI configuration for each state
+    const STATE_CONFIG = {
+      idle: {
+        label:            'Idle',
+        phaseText:        'Ready to Begin',
+        primaryLabel:     'Start',
+        primaryIcon:      'play',
+        primaryAriaLabel: 'Start session',
+        resetEnabled:     false,
+        stopEnabled:      false,
+      },
+      running: {
+        label:            'Running',
+        phaseText:        'Session Running',
+        primaryLabel:     'Pause',
+        primaryIcon:      'pause',
+        primaryAriaLabel: 'Pause session',
+        resetEnabled:     false,
+        stopEnabled:      true,
+      },
+      paused: {
+        label:            'Paused',
+        phaseText:        'Session Paused',
+        primaryLabel:     'Resume',
+        primaryIcon:      'play',
+        primaryAriaLabel: 'Resume session',
+        resetEnabled:     true,
+        stopEnabled:      true,
+      },
+      completed: {
+        label:            'Completed',
+        phaseText:        'Session Complete',
+        primaryLabel:     'Start Again',
+        primaryIcon:      'check',
+        primaryAriaLabel: 'Start new session',
+        resetEnabled:     true,
+        stopEnabled:      false,
+      },
+    };
+
+    // Valid transitions: state → { action → nextState }
+    // An action absent from a state's map is a no-op (invalid)
+    const TRANSITIONS = {
+      idle:      { primary: STATES.RUNNING },
+      running:   { primary: STATES.PAUSED,  stop:  STATES.IDLE },
+      paused:    { primary: STATES.RUNNING, stop:  STATES.IDLE, reset: STATES.IDLE },
+      completed: { primary: STATES.RUNNING, reset: STATES.IDLE },
+    };
+
+    // SVG markup for the morphing primary button icon
+    const BTN_ICONS = {
+      play: `<svg width="26" height="26" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+               <polygon points="5 3 19 12 5 21 5 3"/>
+             </svg>`,
+      pause:`<svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+               <rect x="6"  y="4" width="4" height="16" rx="1"/>
+               <rect x="14" y="4" width="4" height="16" rx="1"/>
+             </svg>`,
+      check:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white"
+               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+               <polyline points="20 6 9 17 4 12"/>
+             </svg>`,
+    };
+
+    let appState = STATES.IDLE;
+
+    // ── Apply a new state to the UI ───────────────────────────
+    function setState(newState) {
+      appState = newState;
+      const cfg = STATE_CONFIG[newState];
+
+      // Drive all CSS state selectors from a single attribute on body
+      document.body.dataset.state = newState;
+
+      // State indicator label
+      document.getElementById('state-label').textContent = cfg.label;
+
+      // Phase heading
+      document.getElementById('phase-heading').textContent = cfg.phaseText;
+
+      // Primary button: swap icon, label, and aria-label
+      const btnPrimary = document.getElementById('btn-primary');
+      btnPrimary.setAttribute('aria-label', cfg.primaryAriaLabel);
+      btnPrimary.querySelector('.ctrl-icon').innerHTML = BTN_ICONS[cfg.primaryIcon];
+      btnPrimary.querySelector('.ctrl-label').textContent = cfg.primaryLabel;
+
+      // Secondary buttons: enable/disable
+      _setEnabled('btn-reset', cfg.resetEnabled);
+      _setEnabled('btn-stop',  cfg.stopEnabled);
+    }
+
+    function _setEnabled(id, enabled) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.disabled = !enabled;
+      el.setAttribute('aria-disabled', String(!enabled));
+    }
+
+    // ── Action handlers — guard invalid transitions ───────────
+    function handlePrimary() {
+      const next = TRANSITIONS[appState]?.primary;
+      if (next) setState(next);
+    }
+
+    function handleStop() {
+      const next = TRANSITIONS[appState]?.stop;
+      if (next) setState(next);
+    }
+
+    function handleReset() {
+      const next = TRANSITIONS[appState]?.reset;
+      if (next) setState(STATES.IDLE);
+    }
+
+    /* ============================================================
+       BREATHING ENGINE
+    ============================================================ */
+
+    let SESSION_CYCLES = 10;
+
+    const engine = (() => {
+      // ── Private state ────────────────────────────────────────
+      let phases      = [];
+      let phaseIndex  = 0;
+      let cycleCount  = 0;
+      let secondsLeft = 0;
+      let elapsed     = 0;    // ms accumulated within the current second
+      let lastTs      = null; // rAF timestamp of the previous frame
+      let rafId       = null;
+
+      // ── DOM helpers ──────────────────────────────────────────
+      const el = id => document.getElementById(id);
+
+      // ── Cycle pip track ──────────────────────────────────────
+      function _syncPips(n) {
+        document.querySelectorAll('.cycle-pip').forEach((p, i) =>
+          p.classList.toggle('cycle-pip--done', i < n)
+        );
+        const track = document.querySelector('.cycle-track');
+        if (track) track.setAttribute('aria-valuenow', String(n));
+      }
+
+      // ── Normalise hold-empty label for the orb ───────────────
+      function _typeLabel(type) {
+        return type === 'hold-empty' ? 'hold' : type;
+      }
+
+      // ── Push current phase to the DOM ────────────────────────
+      function _render() {
+        const phase = phases[phaseIndex];
+        el('phase-heading').textContent = phase.name;
+        el('orb-count').textContent     = secondsLeft;
+        el('orb-eyebrow').textContent   = _typeLabel(phase.type);
+        document.body.dataset.phase     = phase.type;
+      }
+
+      // ── Clear countdown display (idle / completed) ───────────
+      function _renderIdle() {
+        el('orb-eyebrow').textContent = 'Cycles';
+        el('orb-count').textContent   = cycleCount;
+        delete document.body.dataset.phase;
+      }
+
+      // ── Move to the next phase; handle cycle boundaries ──────
+      function _advance() {
+        phaseIndex++;
+
+        if (phaseIndex >= phases.length) {
+          // One full cycle completed
+          phaseIndex = 0;
+          cycleCount++;
+          _syncPips(cycleCount);
+
+          if (cycleCount >= SESSION_CYCLES) {
+            _renderIdle();
+            setState(STATES.COMPLETED); // triggers override below
+            return;
+          }
+        }
+
+        secondsLeft = phases[phaseIndex].duration;
+        _render();
+      }
+
+      // ── requestAnimationFrame tick ───────────────────────────
+      function _tick(ts) {
+        // Initialise on the very first frame (or after a resume)
+        if (lastTs === null) lastTs = ts;
+
+        elapsed += ts - lastTs;
+        lastTs   = ts;
+
+        // Decrement once per accumulated second
+        if (elapsed >= 1000) {
+          elapsed -= 1000; // carry the remainder into the next second
+
+          secondsLeft = Math.max(0, secondsLeft - 1);
+
+          if (secondsLeft === 0) {
+            _advance();           // may call setState(COMPLETED) and return
+          } else {
+            _render();
+          }
+        }
+
+        // Reschedule only while the session is actively running
+        if (appState === STATES.RUNNING) {
+          rafId = requestAnimationFrame(_tick);
+        }
+      }
+
+      // ── Public API ──────────────────────────────────────────
+      return {
+
+        start() {
+          const t    = TECHNIQUES.find(x => x.id === activeId);
+          phases     = t.phases;
+          phaseIndex = 0;
+          cycleCount = 0;
+          elapsed    = 0;
+          lastTs     = null;
+          secondsLeft = phases[0].duration;
+          _syncPips(0);
+          _render();
+          rafId = requestAnimationFrame(_tick);
+        },
+
+        pause() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          // elapsed is intentionally preserved so resume picks up
+          // mid-second rather than restarting the current second
+        },
+
+        resume() {
+          // Reset lastTs so the first delta after a pause is 0,
+          // preventing paused wall-clock time from being counted
+          lastTs = null;
+          rafId  = requestAnimationFrame(_tick);
+        },
+
+        stop() {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          phases      = [];
+          phaseIndex  = 0;
+          cycleCount  = 0;
+          secondsLeft = 0;
+          elapsed     = 0;
+          lastTs      = null;
+          _syncPips(0);
+          _renderIdle();
+        },
+
+      };
+    })();
+
+    // ── Wrap setState to coordinate engine with state transitions ─
+    // Pure addition: captures the existing setState function and
+    // replaces the binding so existing handlers call the new version.
+    {
+      const _coreSetState = setState;
+
+      setState = function (newState) {
+        const prev = appState;      // capture before core mutates it
+        _coreSetState(newState);    // updates appState + all UI
+
+        if (newState === STATES.RUNNING) {
+          if (prev === STATES.PAUSED)                        engine.resume();
+          else /* IDLE or COMPLETED — fresh start */         engine.start();
+        } else if (newState === STATES.PAUSED) {
+          engine.pause();
+        } else if (newState === STATES.IDLE) {
+          engine.stop();
+        } else if (newState === STATES.COMPLETED) {
+          // Engine stops itself via the appState guard in _tick;
+          // cancel the rAF handle defensively in case it is still live
+          engine.pause();
+        }
+      };
+    }
+
+    /* ============================================================
+       ORB ANIMATOR
+    ============================================================ */
+
+    const orbAnimator = (() => {
+      const SCALE = { MIN: 0.72, MID: 0.90, MAX: 1.18, IDLE: 1.0 };
+
+      const PHASE_CFG = {
+        'inhale':     { to: SCALE.MAX, ease: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+        'hold':       { to: SCALE.MAX, ease: 'ease-in-out'                   },
+        'exhale':     { to: SCALE.MIN, ease: 'cubic-bezier(0.6, 0, 0.4, 1)' },
+        'hold-empty': { to: SCALE.MIN, ease: 'ease-in-out'                   },
+        'hum':        { to: SCALE.MIN, ease: 'cubic-bezier(0.6, 0, 0.4, 1)' },
+        'relax':      { to: SCALE.MID, ease: 'ease-in-out'                   },
+      };
+
+      let _lastPhase = '';
+      const _orb = () => document.querySelector('.breathing-orb');
+
+      function _apply(phaseType, durationSecs) {
+        const cfg = PHASE_CFG[phaseType];
+        const el  = _orb();
+        if (!cfg || !el) return;
+        el.style.setProperty('--orb-scale', cfg.to);
+        el.style.setProperty('--orb-dur',   `${durationSecs}s`);
+        el.style.setProperty('--orb-ease',  cfg.ease);
+        _lastPhase = phaseType;
+      }
+
+      // Snap the orb at its current mid-transition position so animation
+      // pauses cleanly instead of jumping to the target on next render.
+      function _freeze() {
+        const el = _orb();
+        if (!el) return;
+        const t     = window.getComputedStyle(el).transform;
+        const scale = (t && t !== 'none')
+          ? parseFloat(t.replace(/^matrix\(([^,]+).*/, '$1')) || 1
+          : 1;
+        el.style.setProperty('--orb-dur',   '0s');
+        el.style.setProperty('--orb-scale', scale.toFixed(4));
+      }
+
+      function _reset(dur = 0.8) {
+        const el = _orb();
+        if (!el) return;
+        el.style.setProperty('--orb-scale', String(SCALE.IDLE));
+        el.style.setProperty('--orb-dur',   `${dur}s`);
+        el.style.setProperty('--orb-ease',  'ease-in-out');
+        _lastPhase = '';
+      }
+
+      // Re-applies the current phase with remaining time — used on resume
+      // so the orb continues its animation from wherever it was frozen.
+      function _reapplyCurrent() {
+        const phase = document.body.dataset.phase;
+        if (!phase) return;
+        const secs = parseInt(document.getElementById('orb-count')?.textContent) || 4;
+        _lastPhase = '';
+        _apply(phase, secs);
+      }
+
+      new MutationObserver(mutations => {
+        for (const m of mutations) {
+
+          if (m.attributeName === 'data-phase') {
+            const phase = document.body.dataset.phase || '';
+            if (phase === _lastPhase) continue;
+            _lastPhase = phase;
+            if (!phase) continue;
+            const secs = parseInt(document.getElementById('orb-count')?.textContent) || 4;
+            _apply(phase, secs);
+          }
+
+          if (m.attributeName === 'data-state') {
+            const state = document.body.dataset.state;
+            if      (state === 'idle' || state === 'completed') { _reset(0.8);       }
+            else if (state === 'paused')                        { _freeze();         }
+            else if (state === 'running')                       { _reapplyCurrent(); }
+          }
+        }
+      }).observe(document.body, {
+        attributes:      true,
+        attributeFilter: ['data-phase', 'data-state'],
+      });
+
+    })();
+
+    /* ============================================================
+       RING ANIMATOR
+    ============================================================ */
+
+    const ringAnimator = (() => {
+      const CIRC_PHASE   = 691.15;  // 2π × 110
+      const CIRC_SESSION = 647.08;  // 2π × 103
+      const NS           = 'http://www.w3.org/2000/svg';
+
+      // Per-phase gradient stop colors
+      const GRAD = {
+        'inhale':     ['#4c8ef7', '#6c8ef7'],
+        'hold':       ['#7c3aed', '#a78bfa'],
+        'hold-empty': ['#c026d3', '#f472b6'],
+        'exhale':     ['#059669', '#38d9c0'],
+        'hum':        ['#d97706', '#fbbf24'],
+        'relax':      ['#059669', '#34d399'],
+      };
+
+      let _frozenOffset = CIRC_PHASE;
+      let _prevState    = '';
+
+      const _arc  = () => document.querySelector('.ring-arc');
+      const _sarc = () => document.getElementById('ring-session-arc');
+      const _svg  = () => document.querySelector('.ring-svg');
+
+      // ── Inject gradients + session circle into existing SVG ──
+      function _initSVG() {
+        const svg  = _svg();
+        if (!svg) return;
+        const defs = svg.querySelector('defs');
+
+        // One gradient per phase type
+        Object.entries(GRAD).forEach(([phase, [c0, c1]]) => {
+          const g = document.createElementNS(NS, 'linearGradient');
+          g.id = `arcGrad-${phase}`;
+          g.setAttribute('x1', '0%');   g.setAttribute('y1', '0%');
+          g.setAttribute('x2', '100%'); g.setAttribute('y2', '0%');
+          const s0 = document.createElementNS(NS, 'stop');
+          s0.setAttribute('offset', '0%');   s0.setAttribute('stop-color', c0);
+          const s1 = document.createElementNS(NS, 'stop');
+          s1.setAttribute('offset', '100%'); s1.setAttribute('stop-color', c1);
+          g.append(s0, s1);
+          defs.appendChild(g);
+        });
+
+        // Session arc (inner ring, r=103) — inserted before the track so it renders below
+        const sessArc = document.createElementNS(NS, 'circle');
+        sessArc.id = 'ring-session-arc';
+        sessArc.setAttribute('cx',             '114');
+        sessArc.setAttribute('cy',             '114');
+        sessArc.setAttribute('r',              '103');
+        sessArc.setAttribute('fill',           'none');
+        sessArc.setAttribute('stroke',         'rgba(108,142,247,0.18)');
+        sessArc.setAttribute('stroke-width',   '2');
+        sessArc.setAttribute('stroke-linecap', 'round');
+        sessArc.setAttribute('stroke-dasharray',  CIRC_SESSION.toFixed(2));
+        sessArc.setAttribute('stroke-dashoffset', CIRC_SESSION.toFixed(2));
+        svg.insertBefore(sessArc, svg.querySelector('.ring-track'));
+
+        // Upgrade phase ring: thicker stroke + clear placeholder offset
+        const arc = _arc();
+        if (arc) {
+          arc.setAttribute('stroke-width',     '4');
+          arc.setAttribute('stroke-dashoffset', CIRC_PHASE.toFixed(2));
+          arc.setAttribute('stroke',            'url(#arcGrad-inhale)');
+        }
+      }
+
+      // ── Phase ring helpers ────────────────────────────────────
+      function _setGradient(phaseType) {
+        const arc = _arc();
+        if (!arc) return;
+        const key = GRAD[phaseType] ? phaseType : 'inhale';
+        arc.setAttribute('stroke', `url(#arcGrad-${key})`);
+      }
+
+      function _startPhase(phaseType, durationSecs) {
+        const arc = _arc();
+        if (!arc) return;
+        _setGradient(phaseType);
+        // Jump to empty immediately (no transition)
+        arc.style.transition       = 'none';
+        arc.style.strokeDashoffset = String(CIRC_PHASE);
+        _frozenOffset               = CIRC_PHASE;
+        // Force reflow so browser commits the jump before re-enabling transition
+        arc.getBoundingClientRect();
+        // Sweep to full over the exact phase duration
+        arc.style.transition       = `stroke-dashoffset ${durationSecs}s linear`;
+        arc.style.strokeDashoffset = '0';
+      }
+
+      function _freezePhase() {
+        const arc = _arc();
+        if (!arc) return;
+        // Capture the mid-animation computed offset
+        _frozenOffset = parseFloat(window.getComputedStyle(arc).strokeDashoffset) || CIRC_PHASE;
+        arc.style.transition       = 'none';
+        arc.style.strokeDashoffset = String(_frozenOffset);
+      }
+
+      function _resumePhase() {
+        const arc = _arc();
+        if (!arc) return;
+        const secsLeft = parseInt(document.getElementById('orb-count')?.textContent) || 4;
+        arc.style.transition       = 'none';
+        arc.style.strokeDashoffset = String(_frozenOffset);
+        arc.getBoundingClientRect();
+        arc.style.transition       = `stroke-dashoffset ${secsLeft}s linear`;
+        arc.style.strokeDashoffset = '0';
+      }
+
+      function _resetRing() {
+        const arc = _arc();
+        if (!arc) return;
+        arc.style.transition       = 'stroke-dashoffset 0.9s ease-in-out';
+        arc.style.strokeDashoffset = String(CIRC_PHASE);
+        _frozenOffset               = CIRC_PHASE;
+      }
+
+      // ── Session ring ──────────────────────────────────────────
+      function _updateSession(n) {
+        const sarc = _sarc();
+        if (!sarc) return;
+        const offset = (CIRC_SESSION * (1 - Math.min(1, n / SESSION_CYCLES))).toFixed(2);
+        sarc.style.strokeDashoffset = offset;
+      }
+
+      // ── Observers ─────────────────────────────────────────────
+      function _observe() {
+        new MutationObserver(muts => {
+          for (const m of muts) {
+            if (m.attributeName === 'data-phase') {
+              const phase = document.body.dataset.phase;
+              if (!phase) continue;
+              const secs = parseInt(document.getElementById('orb-count')?.textContent) || 4;
+              _startPhase(phase, secs);
+            }
+            if (m.attributeName === 'data-state') {
+              const state = document.body.dataset.state;
+              if (state === 'paused') {
+                _freezePhase();
+              } else if (state === 'running' && _prevState === 'paused') {
+                // Resume — data-phase hasn't changed so _startPhase won't fire
+                _resumePhase();
+              } else if (state === 'idle' || state === 'completed') {
+                _resetRing();
+                if (state === 'idle') _updateSession(0);
+              }
+              _prevState = state;
+            }
+          }
+        }).observe(document.body, {
+          attributes:      true,
+          attributeFilter: ['data-phase', 'data-state'],
+        });
+
+        // Update session ring whenever a cycle pip is marked done
+        const track = document.querySelector('.cycle-track');
+        if (track) {
+          new MutationObserver(() => {
+            _updateSession(document.querySelectorAll('.cycle-pip--done').length);
+          }).observe(track, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        _initSVG();
+        _observe();
+      });
+
+    })();
+
+    /* ============================================================
+       BG ANIMATOR
+    ============================================================ */
+
+    const bgAnimator = (() => {
+      function _init() {
+        const shell = document.querySelector('.app-shell');
+        if (!shell) return;
+
+        const canvas = document.createElement('div');
+        canvas.id = 'bg-canvas';
+
+        // Four floating blobs + one aurora layer
+        ['bg-b1', 'bg-b2', 'bg-b3', 'bg-b4'].forEach(id => {
+          const blob = document.createElement('div');
+          blob.id        = id;
+          blob.className = 'bg-blob';
+          canvas.appendChild(blob);
+        });
+
+        const aurora = document.createElement('div');
+        aurora.id = 'bg-aurora';
+        canvas.appendChild(aurora);
+
+        // Prepend so it renders below app-container (z-index 1)
+        shell.insertBefore(canvas, shell.firstChild);
+      }
+
+      document.addEventListener('DOMContentLoaded', _init);
+    })();
+
+    /* ============================================================
+       AUDIO ENGINE  (Web Speech API + Web Audio API)
+    ============================================================ */
+
+    const audioEngine = (() => {
+
+      // ── Voice: Web Speech API ─────────────────────────────────
+      const voice = (() => {
+        let _on  = true;
+        let _vol = 0.8;
+        const _sy = window.speechSynthesis || null;
+        const MAP = {
+          inhale: 'Inhale', hold: 'Hold', 'hold-empty': 'Hold',
+          exhale: 'Exhale', hum: 'Hum',   relax: 'Relax',
+        };
+
+        function _speak(text) {
+          if (!_on || !_sy) return;
+          _sy.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.volume = _vol; u.rate = 0.82; u.pitch = 0.92;
+          _sy.speak(u);
+        }
+
+        return {
+          setOn(v)   { _on = !!v; if (!_on && _sy) _sy.cancel(); },
+          setVol(v)  { _vol = Math.max(0, Math.min(1, v)); },
+          phase(p)   { if (MAP[p]) _speak(MAP[p]); },
+          complete() { _speak('Session complete'); },
+        };
+      })();
+
+      // ── Tones: Web Audio API ──────────────────────────────────
+      const tones = (() => {
+        let _on  = false;
+        let _vol = 0.70;
+        let _ctx = null;
+
+        function _ac() {
+          if (!_ctx) {
+            try { _ctx = new (window.AudioContext || window.webkitAudioContext)(); }
+            catch (e) { return null; }
+          }
+          if (_ctx.state === 'suspended') _ctx.resume();
+          return _ctx;
+        }
+
+        // Play a single sine-wave tone: startHz → endHz over durS seconds
+        function _tone(startHz, endHz, durS) {
+          const ctx = _ac(); if (!ctx) return;
+          const t0  = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(startHz, t0);
+          if (endHz !== startHz)
+            osc.frequency.linearRampToValueAtTime(endHz, t0 + durS * 0.75);
+          env.gain.setValueAtTime(0,              t0);
+          env.gain.linearRampToValueAtTime(_vol * 0.18, t0 + 0.09);
+          env.gain.setValueAtTime(_vol * 0.18,    t0 + durS - 0.45);
+          env.gain.linearRampToValueAtTime(0,     t0 + durS);
+          osc.connect(env);
+          env.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + durS + 0.05);
+        }
+
+        // Ascending arpeggio chime for session completion
+        function _chime() {
+          const ctx = _ac(); if (!ctx) return;
+          [[528, 0.00], [660, 0.38], [792, 0.75], [1056, 1.12]].forEach(([hz, off]) => {
+            const t0  = ctx.currentTime + off;
+            const osc = ctx.createOscillator();
+            const env = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.value = hz;
+            env.gain.setValueAtTime(0,              t0);
+            env.gain.linearRampToValueAtTime(_vol * 0.22, t0 + 0.06);
+            env.gain.linearRampToValueAtTime(0,     t0 + 0.88);
+            osc.connect(env);
+            env.connect(ctx.destination);
+            osc.start(t0); osc.stop(t0 + 0.95);
+          });
+        }
+
+        return {
+          setOn(v)   { _on = !!v; if (_on) _ac(); },
+          setVol(v)  { _vol = Math.max(0, Math.min(1, v)); },
+          phase(p) {
+            if      (p === 'inhale')                        _tone(396, 528, 1.8);
+            else if (p === 'hold'   || p === 'hum')         _tone(528, 528, 1.2);
+            else if (p === 'exhale' || p === 'relax')       _tone(528, 396, 1.8);
+            else if (p === 'hold-empty')                    _tone(396, 396, 1.2);
+          },
+          complete() { _chime(); },
+        };
+      })();
+
+      // ── Phase + state observer ────────────────────────────────
+      let _lastPhase = '';
+      new MutationObserver(muts => {
+        for (const m of muts) {
+          if (m.attributeName === 'data-phase') {
+            const p = document.body.dataset.phase || '';
+            if (p && p !== _lastPhase) { voice.phase(p); tones.phase(p); }
+            _lastPhase = p || '';
+          }
+          if (m.attributeName === 'data-state') {
+            if (document.body.dataset.state === 'completed') {
+              voice.complete();
+              tones.complete();
+            }
+          }
+        }
+      }).observe(document.body, {
+        attributes:      true,
+        attributeFilter: ['data-phase', 'data-state'],
+      });
+
+      // ── Settings UI injection + wiring ────────────────────────
+      function _wireToggle(el, onFn) {
+        el.addEventListener('click', () => {
+          const on = el.getAttribute('aria-checked') !== 'true';
+          el.setAttribute('aria-checked', String(on));
+          el.classList.toggle('toggle--on', on);
+          onFn(on);
+        });
+      }
+
+      function _wireSlider(sliderEl, labelEl, onFn) {
+        function _upd() {
+          sliderEl.style.setProperty('--fill', sliderEl.value + '%');
+          sliderEl.setAttribute('aria-valuenow', sliderEl.value);
+          if (labelEl) labelEl.textContent = sliderEl.value + '%';
+          onFn(parseInt(sliderEl.value, 10) / 100);
+        }
+        sliderEl.addEventListener('input', _upd);
+        _upd(); // set initial fill
+      }
+
+      function _makeRow(html) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = html.trim();
+        return tmp.firstElementChild;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Locate the existing Voice Guidance settings row
+        const vRow = [...document.querySelectorAll('.settings-row')]
+          .find(r => r.querySelector('[aria-label="Voice guidance"]'));
+        if (!vRow) return;
+        const card = vRow.closest('.settings-card');
+
+        // Wire the pre-existing Voice Guidance toggle
+        const vToggle = vRow.querySelector('[role="switch"]');
+        if (vToggle) _wireToggle(vToggle, v => voice.setOn(v));
+
+        // ── Voice Volume slider ─────────────────────────────────
+        const vVolRow = _makeRow(`
+          <div class="settings-row vol-slider-row" role="listitem" aria-label="Voice volume">
+            <div class="settings-row__left w-full">
+              <div class="settings-icon settings-icon--violet" aria-hidden="true">🔊</div>
+              <div>
+                <div class="settings-row__title">Voice Volume</div>
+                <div class="settings-row__sub" id="lbl-vvol">80%</div>
+              </div>
+            </div>
+            <input type="range" class="vol-slider vol-slider--voice" id="sl-vvol"
+              min="0" max="100" value="80" aria-label="Voice volume" aria-valuenow="80">
+          </div>`);
+        card.appendChild(vVolRow);
+        _wireSlider(
+          vVolRow.querySelector('#sl-vvol'),
+          vVolRow.querySelector('#lbl-vvol'),
+          v => voice.setVol(v)
+        );
+
+        // ── Sound Tones toggle ──────────────────────────────────
+        const tRow = _makeRow(`
+          <div class="settings-row" role="listitem" tabindex="0" aria-label="Sound tones: off">
+            <div class="settings-row__left">
+              <div class="settings-icon settings-icon--teal" aria-hidden="true">🎵</div>
+              <div>
+                <div class="settings-row__title">Sound Tones</div>
+                <div class="settings-row__sub">Tonal audio cues per phase</div>
+              </div>
+            </div>
+            <div class="settings-row__right">
+              <div class="toggle" id="toggle-tones" role="switch"
+                   aria-checked="false" aria-label="Sound tones">
+                <div class="toggle__knob"></div>
+              </div>
+            </div>
+          </div>`);
+        card.appendChild(tRow);
+        _wireToggle(tRow.querySelector('#toggle-tones'), v => tones.setOn(v));
+
+        // ── Tones Volume slider ─────────────────────────────────
+        const tVolRow = _makeRow(`
+          <div class="settings-row vol-slider-row" role="listitem" aria-label="Tones volume">
+            <div class="settings-row__left w-full">
+              <div class="settings-icon settings-icon--teal" aria-hidden="true">🔊</div>
+              <div>
+                <div class="settings-row__title">Tones Volume</div>
+                <div class="settings-row__sub" id="lbl-tvol">70%</div>
+              </div>
+            </div>
+            <input type="range" class="vol-slider" id="sl-tvol"
+              min="0" max="100" value="70" aria-label="Tones volume" aria-valuenow="70">
+          </div>`);
+        card.appendChild(tVolRow);
+        _wireSlider(
+          tVolRow.querySelector('#sl-tvol'),
+          tVolRow.querySelector('#lbl-tvol'),
+          v => tones.setVol(v)
+        );
+      });
+
+      return { voice, tones };
+    })();
+
+    /* ============================================================
+       PARTICLE ENGINE
+    ============================================================ */
+    const particleEngine = (() => {
+      const PHASE_COL = {
+        'inhale':     [108, 142, 247],
+        'hold':       [167, 139, 250],
+        'hold-empty': [244, 114, 182],
+        'exhale':     [ 56, 217, 192],
+        'hum':        [251, 191,  36],
+        'relax':      [ 52, 211, 153],
+        'idle':       [140, 140, 200],
+      };
+
+      let canvas, ctx, W, H, DPR;
+      let orbCX = 0, orbCY = 0, orbR = 0;
+      let frameCount = 0;
+      let currentPhase = 'idle';
+      let currentState = 'idle';
+      let rafId = null;
+
+      let phaseParticles = [];
+      let reflections    = [];
+      let sparkles       = [];
+      let waves          = [];
+      let N_PHASE, N_REFL, N_SPARK;
+
+      function _rgb(col, a) {
+        return 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + a + ')';
+      }
+      function _colFor(phase) {
+        return PHASE_COL[phase] || PHASE_COL['idle'];
+      }
+      function _rand(min, max) { return min + Math.random() * (max - min); }
+
+      function _readOrb() {
+        const el = document.querySelector('.breathing-orb');
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        orbCX = r.left + r.width  * 0.5;
+        orbCY = r.top  + r.height * 0.5;
+        orbR  = r.width * 0.5;
+      }
+
+      /* -- phase particles -- */
+      function _spawnPhaseParticle() {
+        const angle = _rand(0, Math.PI * 2);
+        const dist  = _rand(orbR * 1.6, orbR * 3.8);
+        return {
+          x: orbCX + Math.cos(angle) * dist,
+          y: orbCY + Math.sin(angle) * dist,
+          vx: 0, vy: 0,
+          size: _rand(1.4, 3.2),
+          alpha: _rand(0.4, 0.85),
+          col: _colFor(currentPhase),
+        };
+      }
+
+      function _initPhaseParticles() {
+        phaseParticles = [];
+        for (let i = 0; i < N_PHASE; i++) phaseParticles.push(_spawnPhaseParticle());
+      }
+
+      function _updatePhaseParticle(p) {
+        const dx   = orbCX - p.x;
+        const dy   = orbCY - p.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const nx = dx / dist, ny = dy / dist;
+        p.col = _colFor(currentPhase);
+
+        if (currentState !== 'running') {
+          const targetR = orbR * 2.2;
+          const pull = (dist - targetR) * 0.008;
+          p.vx += -nx * pull + (-ny) * 0.25;
+          p.vy += -ny * pull + ( nx) * 0.25;
+        } else if (currentPhase === 'inhale') {
+          const force = 0.38 + (dist / (orbR * 4)) * 0.55;
+          p.vx += nx * force + (-ny) * 0.18;
+          p.vy += ny * force + ( nx) * 0.18;
+          if (dist < orbR * 0.9) {
+            const a = _rand(0, Math.PI * 2);
+            const d = _rand(orbR * 2.8, orbR * 4.2);
+            p.x = orbCX + Math.cos(a) * d;
+            p.y = orbCY + Math.sin(a) * d;
+            p.vx = 0; p.vy = 0;
+          }
+        } else if (currentPhase === 'exhale' || currentPhase === 'relax') {
+          p.vx -= nx * 0.42;
+          p.vy -= ny * 0.42;
+          if (dist > orbR * 4.5) {
+            const a = _rand(0, Math.PI * 2);
+            const d = _rand(orbR * 0.9, orbR * 1.4);
+            p.x = orbCX + Math.cos(a) * d;
+            p.y = orbCY + Math.sin(a) * d;
+            p.vx = 0; p.vy = 0;
+          }
+        } else if (currentPhase === 'hold') {
+          const targetR = orbR * 1.5;
+          const pull = (dist - targetR) * 0.012;
+          p.vx += -nx * pull + (-ny) * 0.22;
+          p.vy += -ny * pull + ( nx) * 0.22;
+        } else if (currentPhase === 'hold-empty') {
+          const targetR = orbR * 1.5;
+          const pull = (dist - targetR) * 0.012;
+          p.vx += -nx * pull + ( ny) * 0.22;
+          p.vy += -ny * pull + (-nx) * 0.22;
+        } else if (currentPhase === 'hum') {
+          const targetR = orbR * 1.3;
+          const pull = (dist - targetR) * 0.016;
+          p.vx += -nx * pull + (-ny) * 0.28 + nx * 0.06;
+          p.vy += -ny * pull + ( nx) * 0.28 + ny * 0.06;
+        }
+
+        p.vx *= 0.91;
+        p.vy *= 0.91;
+        p.x  += p.vx;
+        p.y  += p.vy;
+      }
+
+      function _drawPhaseParticle(p) {
+        const col = p.col;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+        g.addColorStop(0,   _rgb(col, p.alpha * 0.9));
+        g.addColorStop(0.4, _rgb(col, p.alpha * 0.35));
+        g.addColorStop(1,   _rgb(col, 0));
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = _rgb(col, p.alpha);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* -- orb reflections -- */
+      function _spawnReflection(i) {
+        return {
+          angle: (i / N_REFL) * Math.PI * 2,
+          dist:  orbR * _rand(0.88, 1.0),
+          speed: _rand(0.003, 0.009) * (Math.random() < 0.5 ? 1 : -1),
+          size:  _rand(2.2, 4.5),
+          alpha: _rand(0.55, 0.9),
+          col:   _colFor(currentPhase),
+          _x: 0, _y: 0,
+        };
+      }
+
+      function _initReflections() {
+        reflections = [];
+        for (let i = 0; i < N_REFL; i++) reflections.push(_spawnReflection(i));
+      }
+
+      function _updateReflection(r) {
+        r.col    = _colFor(currentPhase);
+        r.angle += r.speed * (currentPhase === 'hold-empty' ? -1.4 : 1);
+        r._x = orbCX + Math.cos(r.angle) * r.dist;
+        r._y = orbCY + Math.sin(r.angle) * r.dist;
+      }
+
+      function _drawReflection(r) {
+        const col = [
+          Math.min(255, r.col[0] + 75),
+          Math.min(255, r.col[1] + 75),
+          Math.min(255, r.col[2] + 75),
+        ];
+        const g = ctx.createRadialGradient(r._x, r._y, 0, r._x, r._y, r.size * 3);
+        g.addColorStop(0,   _rgb(col, r.alpha));
+        g.addColorStop(0.5, _rgb(col, r.alpha * 0.4));
+        g.addColorStop(1,   _rgb(col, 0));
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(r._x, r._y, r.size * 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = _rgb(col, r.alpha);
+        ctx.beginPath();
+        ctx.arc(r._x, r._y, r.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* -- floating sparkles -- */
+      function _spawnSparkle() {
+        const angle = _rand(0, Math.PI * 2);
+        const dist  = _rand(orbR * 0.8, orbR * 4.4);
+        const sx    = orbCX + Math.cos(angle) * dist;
+        const sy    = orbCY + Math.sin(angle) * dist;
+        return {
+          x: sx, y: sy, baseY: sy,
+          phase:        _rand(0, Math.PI * 2),
+          speed:        _rand(0.015, 0.04),
+          amp:          _rand(18, 55),
+          driftX:       _rand(-0.25, 0.25),
+          size:         _rand(0.9, 2.1),
+          alpha:        _rand(0.3, 0.7),
+          col:          _colFor(currentPhase),
+          twinkle:      _rand(0, Math.PI * 2),
+          twinkleSpeed: _rand(0.04, 0.11),
+          _a: 0,
+        };
+      }
+
+      function _initSparkles() {
+        sparkles = [];
+        for (let i = 0; i < N_SPARK; i++) sparkles.push(_spawnSparkle());
+      }
+
+      function _updateSparkle(s) {
+        s.col = _colFor(currentPhase);
+        s.phase   += s.speed;
+        s.twinkle += s.twinkleSpeed;
+        s.x += s.driftX;
+        s.y = s.baseY + Math.sin(s.phase) * s.amp;
+        const a = Math.abs(s.twinkle % (Math.PI * 2) - Math.PI) / Math.PI;
+        s._a = s.alpha * (0.35 + 0.65 * a);
+        const dx = s.x - orbCX, dy = s.y - orbCY;
+        if (Math.sqrt(dx * dx + dy * dy) > orbR * 4.4) {
+          const na = _rand(0, Math.PI * 2);
+          const nd = _rand(orbR * 0.8, orbR * 2.5);
+          s.x = orbCX + Math.cos(na) * nd;
+          s.baseY = orbCY + Math.sin(na) * nd;
+          s.y = s.baseY;
+        }
+      }
+
+      function _drawSparkle(s) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = _rgb(s.col, s._a);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /* -- breathing waves -- */
+      function _spawnWave() {
+        waves.push({
+          r: orbR * 1.05, maxR: orbR * 3.8,
+          alpha: 0.55,
+          col: _colFor(currentPhase),
+          width: _rand(1.2, 2.4),
+        });
+      }
+
+      function _drawWave(w) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = _rgb(w.col, w.alpha);
+        ctx.lineWidth   = w.width;
+        ctx.beginPath();
+        ctx.arc(orbCX, orbCY, w.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      /* -- main loop -- */
+      function _loop() {
+        rafId = requestAnimationFrame(_loop);
+        frameCount++;
+
+        if (frameCount % 60 === 0) _readOrb();
+
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = 'source-over';
+
+        for (let i = waves.length - 1; i >= 0; i--) {
+          waves[i].r     += (waves[i].maxR - waves[i].r) * 0.032 + 0.8;
+          waves[i].alpha *= 0.962;
+          _drawWave(waves[i]);
+          if (waves[i].alpha < 0.012) waves.splice(i, 1);
+        }
+
+        for (let i = 0; i < phaseParticles.length; i++) {
+          _updatePhaseParticle(phaseParticles[i]);
+          _drawPhaseParticle(phaseParticles[i]);
+        }
+
+        for (let i = 0; i < reflections.length; i++) {
+          _updateReflection(reflections[i]);
+          _drawReflection(reflections[i]);
+        }
+
+        for (let i = 0; i < sparkles.length; i++) {
+          _updateSparkle(sparkles[i]);
+          _drawSparkle(sparkles[i]);
+        }
+      }
+
+      /* -- resize -- */
+      function _resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width  = W * DPR;
+        canvas.height = H * DPR;
+        canvas.style.width  = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const mobile = W < 640;
+        N_PHASE = mobile ? 35 : 55;
+        N_REFL  = mobile ? 12 : 20;
+        N_SPARK = mobile ? 13 : 25;
+        _readOrb();
+        _initPhaseParticles();
+        _initReflections();
+        _initSparkles();
+      }
+
+      /* -- init -- */
+      function _init() {
+        canvas = document.createElement('canvas');
+        canvas.id = 'particle-canvas';
+        document.body.appendChild(canvas);
+        ctx = canvas.getContext('2d');
+        _resize();
+        window.addEventListener('resize', _resize);
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            cancelAnimationFrame(rafId);
+          } else {
+            frameCount = 0;
+            _loop();
+          }
+        });
+
+        const obs = new MutationObserver(muts => {
+          for (const m of muts) {
+            if (m.attributeName === 'data-phase') {
+              currentPhase = document.body.dataset.phase || 'idle';
+              _spawnWave();
+            }
+            if (m.attributeName === 'data-state') {
+              currentState = document.body.dataset.state || 'idle';
+            }
+          }
+        });
+        obs.observe(document.body, { attributes: true, attributeFilter: ['data-phase', 'data-state'] });
+
+        _loop();
+      }
+
+      document.addEventListener('DOMContentLoaded', _init);
+      return {};
+    })();
+
+    /* ============================================================
+       DAILY GOAL
+    ============================================================ */
+    const dailyGoal = (() => {
+      const KEY = 'breathe_goal';
+      const DEF = { targetMinutes: 10, todayMinutes: 0, lastDate: null };
+
+      function _load() {
+        try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+        catch(e) { return Object.assign({}, DEF); }
+      }
+      function _save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }
+      function _todayISO() { return new Date().toISOString().slice(0, 10); }
+
+      function _render(d) {
+        const todayEl  = document.getElementById('goal-today');
+        const targetEl = document.getElementById('goal-target');
+        const fillEl   = document.getElementById('goal-bar-fill');
+        const subEl    = document.getElementById('goal-sub');
+        const trackEl  = document.getElementById('goal-bar-fill') &&
+                         document.getElementById('goal-bar-fill').parentElement;
+        if (!todayEl) return;
+        const pct = Math.min(100, d.targetMinutes > 0
+          ? Math.round((d.todayMinutes / d.targetMinutes) * 100) : 0);
+        todayEl.textContent  = d.todayMinutes;
+        targetEl.textContent = d.targetMinutes;
+        if (fillEl) {
+          fillEl.style.width = pct + '%';
+          fillEl.classList.toggle('goal-complete', pct >= 100);
+          const track = fillEl.parentElement;
+          if (track) track.setAttribute('aria-valuenow', String(pct));
+        }
+        if (subEl) {
+          subEl.textContent = pct >= 100
+            ? '🎉 Daily goal reached!'
+            : (d.targetMinutes - d.todayMinutes) + ' min remaining today';
+        }
+      }
+
+      function onMinutes(mins) {
+        const d = _load();
+        const today = _todayISO();
+        if (d.lastDate !== today) { d.todayMinutes = 0; d.lastDate = today; }
+        d.todayMinutes = Math.round(d.todayMinutes + mins);
+        _save(d);
+        _render(d);
+      }
+
+      function _injectUI() {
+        const sectionsStack = document.querySelector('.sections-stack');
+        if (!sectionsStack) return;
+        const d = _load();
+        const today = _todayISO();
+        if (d.lastDate !== today) { d.todayMinutes = 0; d.lastDate = today; _save(d); }
+
+        const section = document.createElement('section');
+        section.setAttribute('aria-label', 'Daily goal');
+        section.innerHTML =
+          '<div class="goal-header">' +
+            '<span class="section-label">Daily Goal</span>' +
+            '<button class="goal-edit-btn" id="goal-edit-toggle" aria-label="Edit daily goal">Edit</button>' +
+          '</div>' +
+          '<div class="glass-card goal-card">' +
+            '<div class="goal-stats-row">' +
+              '<span class="goal-today" id="goal-today">0</span>' +
+              '<span class="goal-divider">/</span>' +
+              '<span class="goal-target" id="goal-target">10</span>' +
+              '<span class="goal-label">min today</span>' +
+            '</div>' +
+            '<div class="goal-bar-track" role="progressbar" aria-label="Daily goal progress"' +
+              ' aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+              '<div class="goal-bar-fill" id="goal-bar-fill"></div>' +
+            '</div>' +
+            '<div class="goal-sub" id="goal-sub"></div>' +
+            '<div class="goal-edit-row" id="goal-edit-row">' +
+              '<label for="goal-input" style="font-size:11px;color:rgba(255,255,255,0.42);">Goal (min)</label>' +
+              '<input type="number" id="goal-input" class="goal-edit-input" min="1" max="180"' +
+                ' value="' + d.targetMinutes + '" aria-label="Daily goal in minutes">' +
+              '<button class="goal-save-btn" id="goal-save">Save</button>' +
+            '</div>' +
+          '</div>';
+
+        const statsSection = sectionsStack.querySelector('section[aria-label="Session statistics"]');
+        if (statsSection) sectionsStack.insertBefore(section, statsSection);
+        else sectionsStack.appendChild(section);
+
+        document.getElementById('goal-edit-toggle').addEventListener('click', () => {
+          document.getElementById('goal-edit-row').classList.toggle('visible');
+        });
+        document.getElementById('goal-save').addEventListener('click', () => {
+          const val = parseInt(document.getElementById('goal-input').value, 10);
+          if (!isNaN(val) && val >= 1 && val <= 180) {
+            const data = _load();
+            data.targetMinutes = val;
+            _save(data);
+            _render(data);
+            document.getElementById('goal-edit-row').classList.remove('visible');
+          }
+        });
+        _render(d);
+      }
+
+      document.addEventListener('DOMContentLoaded', _injectUI);
+      return { onMinutes };
+    })();
+
+    /* ============================================================
+       COMPLETION OVERLAY
+    ============================================================ */
+    const completionOverlay = (() => {
+      let _el = null;
+
+      function _build() {
+        _el = document.createElement('div');
+        _el.id = 'complete-overlay';
+        _el.setAttribute('role', 'dialog');
+        _el.setAttribute('aria-modal', 'true');
+        _el.setAttribute('aria-label', 'Session complete');
+        _el.innerHTML =
+          '<div class="complete-emoji" aria-hidden="true">🧘</div>' +
+          '<div class="complete-title">Session Complete</div>' +
+          '<div class="complete-sub" id="co-sub">Take a moment to notice how you feel.</div>' +
+          '<div class="complete-stats">' +
+            '<div class="complete-stat">' +
+              '<div class="complete-stat__val" id="co-sessions">—</div>' +
+              '<div class="complete-stat__lbl">Sessions</div>' +
+            '</div>' +
+            '<div class="complete-stat">' +
+              '<div class="complete-stat__val" id="co-streak">—</div>' +
+              '<div class="complete-stat__lbl">Day Streak</div>' +
+            '</div>' +
+            '<div class="complete-stat">' +
+              '<div class="complete-stat__val" id="co-time">—</div>' +
+              '<div class="complete-stat__lbl">Total Time</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="complete-actions">' +
+            '<button class="complete-btn complete-btn--primary" id="co-again" aria-label="Start another session">Again</button>' +
+            '<button class="complete-btn complete-btn--ghost" id="co-close" aria-label="Close session summary">Close</button>' +
+          '</div>';
+        document.body.appendChild(_el);
+        document.getElementById('co-again').addEventListener('click', () => {
+          hide(); setState(STATES.RUNNING);
+        });
+        document.getElementById('co-close').addEventListener('click', hide);
+      }
+
+      function show(statsData, mins) {
+        if (!_el) _build();
+        const m = Math.max(1, Math.round(mins));
+        const total = statsData.totalMinutes;
+        document.getElementById('co-sessions').textContent = statsData.sessionsCompleted;
+        document.getElementById('co-streak').textContent   = statsData.currentStreak;
+        document.getElementById('co-time').textContent     =
+          total >= 60 ? (total / 60).toFixed(1) + 'h' : total + 'm';
+        document.getElementById('co-sub').textContent =
+          'You practiced for ~' + m + ' min. ' +
+          (statsData.currentStreak > 1
+            ? statsData.currentStreak + '-day streak! 🔥'
+            : 'Great work — keep it up!');
+        _el.classList.add('visible');
+        const btn = document.getElementById('co-again');
+        if (btn) btn.focus();
+      }
+
+      function hide() { if (_el) _el.classList.remove('visible'); }
+
+      return { show, hide };
+    })();
+
+    /* ============================================================
+       STATS MANAGER
+    ============================================================ */
+    const statsManager = (() => {
+      const KEY = 'breathe_stats';
+      const DEF = {
+        sessionsCompleted: 0, totalMinutes: 0,
+        currentStreak: 0, longestStreak: 0,
+        lastSessionDate: null, favoriteTech: {},
+        weekActivity: [0,0,0,0,0,0,0], weekStartISO: null,
+      };
+
+      function _load() {
+        try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+        catch(e) { return Object.assign({}, DEF); }
+      }
+      function _save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {} }
+      function _todayISO() { return new Date().toISOString().slice(0, 10); }
+      function _yesterdayISO() {
+        const d = new Date(); d.setDate(d.getDate() - 1);
+        return d.toISOString().slice(0, 10);
+      }
+      function _weekDay() { const d = new Date().getDay(); return d === 0 ? 6 : d - 1; }
+
+      function _mondayISO() {
+        const d = new Date();
+        const day = d.getDay();
+        d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+        return d.toISOString().slice(0, 10);
+      }
+
+      function _maybeResetWeek(d) {
+        const monday = _mondayISO();
+        if (d.weekStartISO !== monday) {
+          d.weekActivity = [0,0,0,0,0,0,0];
+          d.weekStartISO = monday;
+        }
+      }
+
+      function _sessionMinutes() {
+        const t = TECHNIQUES.find(x => x.id === activeId);
+        if (!t) return 0;
+        const cycleSecs = t.phases.reduce((s, p) => s + p.duration, 0);
+        return (cycleSecs * SESSION_CYCLES) / 60;
+      }
+
+      function _render(d) {
+        const vals = document.querySelectorAll('.stat-value');
+        if (vals.length >= 3) {
+          vals[0].textContent = d.currentStreak;
+          vals[1].textContent = d.sessionsCompleted;
+          const m = d.totalMinutes;
+          vals[2].textContent = m >= 60 ? (m / 60).toFixed(1) + 'h' : m + 'm';
+        }
+        const favEl = document.getElementById('stat-fav');
+        if (favEl) {
+          const entries = Object.entries(d.favoriteTech);
+          if (entries.length) {
+            entries.sort((a, b) => b[1] - a[1]);
+            const fav = TECHNIQUES.find(t => t.id === entries[0][0]);
+            favEl.textContent = fav ? fav.shortName : '—';
+          }
+        }
+        const streakCard = document.querySelector('.stat-card');
+        if (streakCard) {
+          streakCard.title = 'Best: ' + d.longestStreak + ' days';
+          streakCard.setAttribute('aria-label',
+            'Streak: ' + d.currentStreak + ' days. Best: ' + d.longestStreak + ' days');
+        }
+        const bars = document.querySelectorAll('.bar');
+        const maxA = Math.max(...d.weekActivity, 1);
+        const today = _weekDay();
+        d.weekActivity.forEach((mins, i) => {
+          if (!bars[i]) return;
+          const pct = Math.max(4, Math.round((mins / maxA) * 88));
+          bars[i].style.height = pct + '%';
+          bars[i].classList.toggle('bar--today', i === today);
+          bars[i].classList.toggle('bar--fill',  i !== today);
+          const names = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+          bars[i].setAttribute('aria-label', names[i] + ': ' + mins + ' min');
+        });
+      }
+
+      function onSessionComplete() {
+        const d = _load();
+        _maybeResetWeek(d);
+        const today   = _todayISO();
+        const mins    = _sessionMinutes();
+
+        d.sessionsCompleted++;
+        d.totalMinutes = Math.round(d.totalMinutes + mins);
+
+        if (d.lastSessionDate === today) {
+          /* already counted today, don't double-increment streak */
+        } else if (d.lastSessionDate === _yesterdayISO()) {
+          d.currentStreak++;
+        } else {
+          d.currentStreak = 1;
+        }
+        d.lastSessionDate = today;
+        if (d.currentStreak > d.longestStreak) d.longestStreak = d.currentStreak;
+
+        d.favoriteTech[activeId] = (d.favoriteTech[activeId] || 0) + 1;
+        const wd = _weekDay();
+        d.weekActivity[wd] = (d.weekActivity[wd] || 0) + Math.round(mins);
+
+        _save(d);
+        _render(d);
+        dailyGoal.onMinutes(Math.round(mins));
+        completionOverlay.show(d, mins);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const grid = document.querySelector('.stats-grid');
+        if (grid) {
+          const card = document.createElement('article');
+          card.className = 'glass-card glass-card--sm stat-card';
+          card.setAttribute('role', 'listitem');
+          card.innerHTML =
+            '<div class="stat-emoji" aria-hidden="true">⭐</div>' +
+            '<div class="stat-value" id="stat-fav">—</div>' +
+            '<div class="stat-label">Favorite</div>';
+          grid.appendChild(card);
+        }
+        _render(_load());
+      });
+
+      return { onSessionComplete };
+    })();
+
+    /* ============================================================
+       PRESETS MANAGER
+    ============================================================ */
+    const presetsManager = (() => {
+      const PRESETS = [
+        { label: '1 min',  secs: 60   },
+        { label: '3 min',  secs: 180  },
+        { label: '5 min',  secs: 300  },
+        { label: '10 min', secs: 600  },
+        { label: '20 min', secs: 1200 },
+        { label: 'Custom', secs: null },
+      ];
+      let activeSecs = 300;
+
+      function _cycleDur() {
+        const t = TECHNIQUES.find(x => x.id === activeId);
+        return t ? t.phases.reduce((s, p) => s + p.duration, 0) : 16;
+      }
+
+      function _syncPips(n) {
+        const track = document.querySelector('.cycle-track');
+        if (!track) return;
+        if (track.querySelectorAll('.cycle-pip').length === n) return;
+        track.innerHTML = '';
+        track.setAttribute('aria-valuemax', String(n));
+        track.setAttribute('aria-valuenow', '0');
+        for (let i = 0; i < n; i++) {
+          const pip = document.createElement('div');
+          pip.className = 'cycle-pip';
+          track.appendChild(pip);
+        }
+      }
+
+      function _apply(secs) {
+        activeSecs = secs;
+        SESSION_CYCLES = Math.max(1, Math.round(secs / _cycleDur()));
+        const meta = document.querySelector('.session-meta__value');
+        if (meta) meta.textContent = Math.round(secs / 60) + ' min · ' + SESSION_CYCLES + ' cycles';
+        const durSpan = document.querySelector(
+          '.settings-row[aria-label^="Session duration"] .settings-row__right span');
+        if (durSpan) durSpan.textContent = Math.round(secs / 60) + ' min';
+        _syncPips(SESSION_CYCLES);
+      }
+
+      function _injectUI() {
+        const durationRow = document.querySelector('.settings-row[aria-label^="Session duration"]');
+        if (!durationRow) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'presets-wrap';
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', 'Session duration presets');
+
+        const row = document.createElement('div');
+        row.className = 'presets-row';
+
+        let customWrap;
+
+        PRESETS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.className = 'preset-btn' + (p.secs === activeSecs ? ' preset-btn--active' : '');
+          btn.textContent = p.label;
+          btn.setAttribute('aria-pressed', String(p.secs === activeSecs));
+          btn.addEventListener('click', () => {
+            if (appState === STATES.RUNNING || appState === STATES.PAUSED) return;
+            row.querySelectorAll('.preset-btn').forEach(b => {
+              b.classList.remove('preset-btn--active');
+              b.setAttribute('aria-pressed', 'false');
+            });
+            btn.classList.add('preset-btn--active');
+            btn.setAttribute('aria-pressed', 'true');
+            if (p.secs === null) {
+              customWrap.style.display = 'flex';
+            } else {
+              customWrap.style.display = 'none';
+              _apply(p.secs);
+            }
+          });
+          row.appendChild(btn);
+        });
+
+        customWrap = document.createElement('div');
+        customWrap.className = 'preset-custom-wrap';
+        customWrap.style.display = 'none';
+        customWrap.innerHTML =
+          '<label for="preset-min" style="font-size:11px;color:rgba(255,255,255,0.42);">Minutes</label>' +
+          '<input type="number" id="preset-min" class="preset-custom-input" min="1" max="120" value="5"' +
+            ' aria-label="Custom duration in minutes">' +
+          '<button class="preset-btn preset-btn--active" id="preset-set">Set</button>';
+        customWrap.querySelector('#preset-set').addEventListener('click', () => {
+          const val = parseInt(customWrap.querySelector('#preset-min').value, 10);
+          if (!isNaN(val) && val >= 1 && val <= 120) _apply(val * 60);
+        });
+
+        wrap.appendChild(row);
+        wrap.appendChild(customWrap);
+        durationRow.insertAdjacentElement('afterend', wrap);
+        _apply(activeSecs);
+      }
+
+      /* Recalculate cycles when technique changes */
+      const _origSelectTechnique = selectTechnique;
+      selectTechnique = function(id) {
+        _origSelectTechnique(id);
+        if (appState !== STATES.RUNNING && appState !== STATES.PAUSED) _apply(activeSecs);
+      };
+
+      document.addEventListener('DOMContentLoaded', _injectUI);
+      return { getActiveSecs: () => activeSecs };
+    })();
+
+    /* ============================================================
+       ZEN MODE
+    ============================================================ */
+    const zenMode = (() => {
+      let _active = false;
+      let _exitBtn = null;
+      let _hideTimer = null;
+
+      function _buildExitBtn() {
+        _exitBtn = document.createElement('button');
+        _exitBtn.id = 'zen-exit';
+        _exitBtn.textContent = 'Exit Zen Mode';
+        _exitBtn.setAttribute('aria-label', 'Exit Zen Mode');
+        document.body.appendChild(_exitBtn);
+        _exitBtn.addEventListener('click', deactivate);
+      }
+
+      function _showExitBriefly() {
+        if (!_exitBtn) return;
+        _exitBtn.classList.remove('zen-hidden');
+        clearTimeout(_hideTimer);
+        _hideTimer = setTimeout(() => _exitBtn && _exitBtn.classList.add('zen-hidden'), 2800);
+      }
+
+      function activate() {
+        if (_active) return;
+        _active = true;
+        if (!_exitBtn) _buildExitBtn();
+        document.body.classList.add('zen-mode');
+        const req = document.documentElement.requestFullscreen
+          || document.documentElement.webkitRequestFullscreen;
+        if (req) req.call(document.documentElement).catch(() => {});
+        _showExitBriefly();
+        document.addEventListener('mousemove',  _showExitBriefly);
+        document.addEventListener('touchstart', _showExitBriefly, { passive: true });
+        const zenBtn = document.querySelector('.zen-enter-btn');
+        if (zenBtn) zenBtn.textContent = 'Exit Zen Mode';
+      }
+
+      function deactivate() {
+        if (!_active) return;
+        _active = false;
+        document.body.classList.remove('zen-mode');
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit && (document.fullscreenElement || document.webkitFullscreenElement)) {
+          exit.call(document).catch(() => {});
+        }
+        clearTimeout(_hideTimer);
+        if (_exitBtn) _exitBtn.classList.add('zen-hidden');
+        document.removeEventListener('mousemove',  _showExitBriefly);
+        document.removeEventListener('touchstart', _showExitBriefly);
+        const zenBtn = document.querySelector('.zen-enter-btn');
+        if (zenBtn) zenBtn.textContent = 'Enter Zen Mode';
+      }
+
+      function toggle() { _active ? deactivate() : activate(); }
+      function isActive() { return _active; }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const zenBtn = document.querySelector('.zen-enter-btn');
+        if (zenBtn) zenBtn.addEventListener('click', activate);
+        document.addEventListener('fullscreenchange', () => {
+          if (!document.fullscreenElement && _active) deactivate();
+        });
+        document.addEventListener('webkitfullscreenchange', () => {
+          if (!document.webkitFullscreenElement && _active) deactivate();
+        });
+      });
+
+      return { activate, deactivate, toggle, isActive };
+    })();
+
+    /* ============================================================
+       KEYBOARD SHORTCUTS
+    ============================================================ */
+    const keyboardShortcuts = (() => {
+      let _muted     = false;
+      let _prevTones = false;
+      let _prevVoice = true;
+
+      function _onKey(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        switch (e.key) {
+          case ' ':
+            e.preventDefault();
+            handlePrimary();
+            break;
+          case 'r': case 'R':
+            e.preventDefault();
+            handleReset();
+            break;
+          case 'f': case 'F':
+            e.preventDefault();
+            zenMode.toggle();
+            break;
+          case 'm': case 'M':
+            e.preventDefault();
+            _muted = !_muted;
+            if (typeof audioEngine !== 'undefined') {
+              if (_muted) {
+                audioEngine.tones.setOn(false);
+                audioEngine.voice.setOn(false);
+              } else {
+                audioEngine.tones.setOn(_prevTones);
+                audioEngine.voice.setOn(_prevVoice);
+              }
+            }
+            break;
+        }
+      }
+
+      function _injectHints() {
+        const controlsCard = document.querySelector('.controls-card');
+        if (!controlsCard) return;
+        const hints = document.createElement('div');
+        hints.className = 'kbd-hints';
+        hints.setAttribute('aria-hidden', 'true');
+        hints.innerHTML =
+          '<span class="kbd-hint"><kbd>Space</kbd> Pause / Resume</span>' +
+          '<span class="kbd-hint"><kbd>R</kbd> Reset</span>' +
+          '<span class="kbd-hint"><kbd>F</kbd> Zen</span>' +
+          '<span class="kbd-hint"><kbd>M</kbd> Mute</span>';
+        controlsCard.appendChild(hints);
+      }
+
+      document.addEventListener('keydown', _onKey);
+      document.addEventListener('DOMContentLoaded', _injectHints);
+      return {};
+    })();
+
+    /* ============================================================
+       LOADING SCREEN
+    ============================================================ */
+    const loadingScreen = (() => {
+      const _el = document.getElementById('loading-screen');
+
+      function hide() {
+        if (!_el) return;
+        _el.classList.add('fade-out');
+        setTimeout(() => { if (_el && _el.parentNode) _el.parentNode.removeChild(_el); }, 750);
+      }
+
+      function showError(msg) {
+        if (!_el) return;
+        _el.classList.remove('fade-out');
+        _el.classList.add('has-error');
+        const errEl = _el.querySelector('.loader-error');
+        if (errEl) errEl.textContent = msg || 'Something went wrong. Please reload the page.';
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        /* Double rAF ensures all synchronous DOMContentLoaded handlers
+           (including INIT) complete before we fade out */
+        requestAnimationFrame(() => requestAnimationFrame(hide));
+      });
+
+      window.addEventListener('error', e => {
+        const msg = e.message || 'An unexpected error occurred.';
+        if (!document.getElementById('loading-screen')) return; /* already hidden */
+        showError(msg);
+      });
+
+      window.addEventListener('unhandledrejection', e => {
+        if (e.reason && e.reason.message) {
+          console.warn('[Breathe] Unhandled rejection:', e.reason.message);
+        }
+      });
+
+      return { hide, showError };
+    })();
+
+    /* ── Wire setState → stats on session complete ─────────────── */
+    {
+      const _prevSetState = setState;
+      setState = function(newState) {
+        _prevSetState(newState);
+        if (newState === STATES.COMPLETED) statsManager.onSessionComplete();
+      };
+    }
+
+    /* ============================================================
+       INIT
+    ============================================================ */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTechniqueList();
+      const initial = TECHNIQUES.find(t => t.id === activeId);
+      updateBadges(initial);
+      updateDetailPanel(initial);
+
+      // Wire up state machine buttons
+      document.getElementById('btn-primary').addEventListener('click', handlePrimary);
+      document.getElementById('btn-stop').addEventListener('click', handleStop);
+      document.getElementById('btn-reset').addEventListener('click', handleReset);
+
+      // Boot into idle state (sets body[data-state] and syncs all UI)
+      setState(STATES.IDLE);
+    });
+  </script>
+
+</body>
+</html>
